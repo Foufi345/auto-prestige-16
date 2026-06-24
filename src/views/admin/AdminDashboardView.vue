@@ -3,7 +3,7 @@
     <div class="space-y-8">
 
       <!-- Stats Row -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div v-for="stat in stats" :key="stat.label"
           class="bg-brand-gray border border-white/10 rounded-xl p-5">
           <p class="text-gray-400 text-xs uppercase tracking-wider">{{ stat.label }}</p>

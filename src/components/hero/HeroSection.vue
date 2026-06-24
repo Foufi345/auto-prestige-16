@@ -48,7 +48,7 @@
     <!-- ─── THE AUDI RS6 CAR ─── -->
     <div
       ref="carWrapRef"
-      class="absolute z-15 pointer-events-none car-wrap"
+      class="absolute z-15 pointer-events-none car-wrap hidden md:block"
     >
       <!-- Glow halo behind car -->
       <div ref="glowRef" class="car-glow" />
@@ -64,7 +64,7 @@
     </div>
 
     <!-- ─── HERO TEXT CONTENT ─── -->
-    <div class="relative z-30 flex flex-col justify-center h-full px-4 md:px-8 lg:px-16">
+    <div class="relative z-30 flex flex-col justify-center h-full px-4 md:px-8 lg:px-16 pt-24 md:pt-0">
       <div class="max-w-xl">
 
         <!-- Tag line -->
@@ -116,10 +116,10 @@
     <!-- ─── SCROLL INDICATOR ─── -->
     <div
       ref="scrollRef"
-      class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-30 opacity-0"
+      class="absolute bottom-2 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-30 opacity-0"
     >
-      <span class="font-sans text-gray-600 text-xs tracking-widest">DÉFILER</span>
-      <div class="w-px h-14 bg-gradient-to-b from-brand-gold to-transparent animate-pulse" />
+      <span class="font-sans text-gray-600 text-[10px] md:text-xs tracking-widest">DÉFILER</span>
+      <div class="w-px h-8 md:h-14 bg-gradient-to-b from-brand-gold to-transparent animate-pulse" />
     </div>
 
   </section>

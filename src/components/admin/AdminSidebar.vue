@@ -1,15 +1,28 @@
 <template>
-  <aside class="w-64 min-h-screen bg-brand-gray border-r border-white/10 flex flex-col px-4 py-8">
-    <div class="mb-10">
-      <p class="text-brand-gold font-serif text-xl">Auto Ouest Plus 13</p>
-      <p class="text-gray-500 text-xs mt-1">Administration</p>
+  <aside 
+    :class="[
+      'fixed md:static inset-y-0 left-0 z-50 w-64 bg-brand-gray border-r border-white/10 flex flex-col px-4 py-8 transition-transform duration-300',
+      isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+    ]"
+  >
+    <div class="flex justify-between items-center mb-10">
+      <div>
+        <p class="text-brand-gold font-serif text-xl">Auto Ouest</p>
+        <p class="text-gray-500 text-xs mt-1">Administration</p>
+      </div>
+      <button @click="$emit('close')" class="md:hidden text-gray-400 hover:text-white p-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
 
     <nav class="flex flex-col gap-1 flex-1">
-      <router-link to="/admin/dashboard" class="nav-link">📊 Tableau de bord</router-link>
-      <router-link to="/admin/cars" class="nav-link">🚗 Véhicules</router-link>
-      <router-link to="/admin/proposals" class="nav-link">📥 Propositions</router-link>
-      <router-link to="/admin/analytics" class="nav-link">📈 Analytique</router-link>
+      <router-link to="/admin/dashboard" class="nav-link" @click="$emit('close')">📊 Tableau de bord</router-link>
+      <router-link to="/admin/cars" class="nav-link" @click="$emit('close')">🚗 Véhicules</router-link>
+      <router-link to="/admin/proposals" class="nav-link" @click="$emit('close')">📥 Propositions</router-link>
+      <router-link to="/admin/analytics" class="nav-link" @click="$emit('close')">📈 Analytique</router-link>
     </nav>
 
     <button @click="logout" class="text-gray-400 hover:text-brand-red text-sm transition mt-8 text-left">
@@ -21,6 +34,15 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { supabase } from '@/lib/supabase'
+
+defineProps({
+  isOpen: {
+    type: Boolean,
+    default: false
+  }
+})
+
+defineEmits(['close'])
 
 const router = useRouter()
 const logout = async () => {
