@@ -34,7 +34,7 @@
         <div class="ltr:text-left rtl:text-right">
           <h4 class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-5">{{ t('footer.join_us') }}</h4>
           <a
-            href="https://wa.me/213770130025"
+            href="https://wa.me/213780821358"
             target="_blank"
             class="inline-flex items-center gap-2 bg-wa-green text-white font-sans text-sm px-5 py-3 rounded hover:bg-green-600 transition-colors mb-4"
           >

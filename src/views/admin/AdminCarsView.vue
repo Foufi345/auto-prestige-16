@@ -11,7 +11,7 @@
         <h1 class="font-serif text-white text-2xl">Nos véhicules</h1>
       </div>
       <RouterLink
-        to="/admin/voitures/nouveau"
+        to="/admino139/voitures/nouveau"
         class="inline-flex items-center gap-2 bg-brand-red text-white font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-800 transition-colors flex-shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
@@ -163,7 +163,7 @@
 
           <!-- Edit -->
           <RouterLink
-            :to="`/admin/voitures/${car.id}/modifier`"
+            :to="`/admino139/voitures/${car.id}/modifier`"
             class="p-2 text-gray-400 hover:text-brand-gold hover:bg-brand-input rounded-lg transition-colors"
             title="Modifier"
           >

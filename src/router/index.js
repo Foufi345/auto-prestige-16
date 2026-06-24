@@ -36,62 +36,82 @@ const routes = [
 
   // ADMIN ROUTES
   {
-    path: '/admin/login',
+    path: '/admino139/login',
     name: 'AdminLogin',
     component: () => import('../views/admin/AdminLoginView.vue'),
   },
   {
-    path: '/admin',
-    redirect: '/admin/dashboard',
+    path: '/admino139',
+    redirect: '/admino139/dashboard',
   },
   {
-    path: '/admin/dashboard',
+    path: '/admino139/dashboard',
     name: 'AdminDashboard',
     component: () => import('../views/admin/AdminDashboardView.vue'),
     meta: { requiresAuth: true },
   },
   {
-    path: '/admin/voitures',
+    path: '/admino139/voitures',
     name: 'AdminCars',
     component: () => import('../views/admin/AdminCarsView.vue'),
     meta: { requiresAuth: true },
   },
   {
-    path: '/admin/voitures/nouveau',
+    path: '/admino139/voitures/nouveau',
     name: 'AdminCarNew',
     component: () => import('../views/admin/AdminCarFormView.vue'),
     meta: { requiresAuth: true },
   },
   {
-    path: '/admin/voitures/:id/modifier',
+    path: '/admino139/voitures/:id/modifier',
     name: 'AdminCarEdit',
     component: () => import('../views/admin/AdminCarFormView.vue'),
     meta: { requiresAuth: true },
   },
   {
-    path: '/admin/propositions',
+    path: '/admino139/propositions',
     name: 'AdminProposals',
     component: () => import('../views/admin/AdminProposalsView.vue'),
     meta: { requiresAuth: true },
   },
   {
-    path: '/admin/analytiques',
+    path: '/admino139/analytiques',
     name: 'AdminAnalytics',
     component: () => import('../views/admin/AdminAnalyticsView.vue'),
     meta: { requiresAuth: true },
   },
+  {
+    path: '/admino139/achats',
+    name: 'AdminAchats',
+    component: () => import('../views/admin/AdminPurchasesView.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/admino139/ventes',
+    name: 'AdminVentes',
+    component: () => import('../views/admin/AdminSalesView.vue'),
+    meta: { requiresAuth: true },
+  },
   // ENGLISH ALIASES / REDIRECTS
   {
-    path: '/admin/cars',
-    redirect: '/admin/voitures'
+    path: '/admino139/cars',
+    redirect: '/admino139/voitures'
   },
   {
-    path: '/admin/proposals',
-    redirect: '/admin/propositions'
+    path: '/admino139/proposals',
+    redirect: '/admino139/propositions'
   },
   {
-    path: '/admin/analytics',
-    redirect: '/admin/analytiques'
+    path: '/admino139/analytics',
+    redirect: '/admino139/analytiques'
+  },
+  {
+    path: '/admino139/purchases',
+    redirect: '/admino139/achats'
+  },
+  {
+    path: '/admino139/sales',
+    redirect: '/admino139/ventes'
   },
   {
     path: '/sell',
@@ -115,7 +135,7 @@ router.beforeEach(async (to, from, next) => {
     if (session) {
       next()
     } else {
-      next('/admin/login')
+      next('/admino139/login')
     }
   } else {
     next()

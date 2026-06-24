@@ -46,7 +46,6 @@
             <input
               v-model="email"
               type="email"
-              placeholder="admin@autoouestplus13.dz"
               required
               autocomplete="email"
               class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
@@ -61,7 +60,6 @@
               <input
                 v-model="password"
                 :type="showPassword ? 'text' : 'password'"
-                placeholder="••••••••"
                 required
                 autocomplete="current-password"
                 class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 pr-11 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
@@ -128,7 +126,7 @@ const showPassword = ref(false)
 
 onMounted(async () => {
   const { data: { session } } = await supabase.auth.getSession()
-  if (session) router.push('/admin/dashboard')
+  if (session) router.push('/admino139/dashboard')
 })
 
 async function handleLogin() {
@@ -142,7 +140,7 @@ async function handleLogin() {
     errorMsg.value = 'Email ou mot de passe incorrect. Veuillez réessayer.'
     loading.value  = false
   } else {
-    router.push('/admin/dashboard')
+    router.push('/admino139/dashboard')
   }
 }
 </script>
