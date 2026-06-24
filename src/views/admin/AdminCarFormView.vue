@@ -21,7 +21,7 @@
       <!-- Top bar: back link + action buttons -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <RouterLink
-          to="/admin/voitures"
+          to="/admino139/voitures"
           class="inline-flex items-center gap-1.5 font-sans text-gray-500 text-sm hover:text-white transition-colors"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
@@ -35,7 +35,7 @@
 
         <div class="flex items-center gap-3">
           <RouterLink
-            to="/admin/voitures"
+            to="/admino139/voitures"
             class="font-sans text-gray-400 text-sm px-4 py-2.5 border border-brand-border rounded-lg hover:text-white hover:border-gray-500 transition-colors"
           >
             Annuler
@@ -685,7 +685,7 @@ onMounted(async () => {
 
   if (error || !data) {
     console.error('Car not found:', error)
-    router.push('/admin/voitures')
+    router.push('/admino139/voitures')
     return
   }
 
@@ -789,7 +789,7 @@ async function saveCar() {
   }
 
   // Success — go back to list
-  router.push('/admin/voitures')
+  router.push('/admino139/voitures')
 }
 
 // ─── Delete ────────────────────────────────────────────────────────────────
@@ -807,7 +807,7 @@ async function deleteCar() {
     validationError.value = 'Erreur lors de la suppression.'
     return
   }
-  router.push('/admin/voitures')
+  router.push('/admino139/voitures')
 }
 
 // ─── Cloudinary upload widget ───────────────────────────────────────────────

@@ -19,7 +19,8 @@
     <!-- ─── GROUND REFLECTION (below car, right side) ─── -->
     <div
       ref="reflectionRef"
-      class="absolute bottom-0 right-0 w-full md:w-3/5 h-32 pointer-events-none z-10 opacity-0"
+      class="absolute bottom-0 w-full md:w-3/5 h-32 pointer-events-none z-10 opacity-0"
+      :class="$i18n.locale === 'ar' ? 'left-0' : 'right-0'"
       style="
         background: linear-gradient(to top,
           rgba(192, 22, 42, 0.08) 0%,
@@ -33,22 +34,22 @@
     <!-- ─── LEFT GRADIENT OVERLAY (text readable) ─── -->
     <div
       class="absolute inset-0 z-20 pointer-events-none"
-      style="
+      :style="`
         background: linear-gradient(
-          to right,
+          to ${$i18n.locale === 'ar' ? 'left' : 'right'},
           rgba(10,10,10,1)    0%,
           rgba(10,10,10,0.92) 30%,
           rgba(10,10,10,0.55) 58%,
           rgba(10,10,10,0.1)  80%,
           rgba(10,10,10,0)    100%
         );
-      "
+      `"
     />
 
     <!-- ─── THE AUDI RS6 CAR ─── -->
     <div
       ref="carWrapRef"
-      class="absolute z-15 pointer-events-none car-wrap hidden md:block"
+      class="absolute z-15 pointer-events-none car-wrap"
     >
       <!-- Glow halo behind car -->
       <div ref="glowRef" class="car-glow" />
@@ -64,15 +65,15 @@
     </div>
 
     <!-- ─── HERO TEXT CONTENT ─── -->
-    <div class="relative z-30 flex flex-col justify-center h-full px-4 md:px-8 lg:px-16 pt-24 md:pt-0">
-      <div class="max-w-xl">
+    <div class="relative z-30 flex flex-col justify-center h-full px-4 md:px-8 lg:px-16 pt-24 md:pt-20 lg:pt-30">
+      <div class="w-full max-w-none md:max-w-xl ltr:mr-auto rtl:ml-auto text-center md:ltr:text-left md:rtl:text-right">
 
         <!-- Tag line -->
         <p
           ref="tagRef"
           class="font-sans text-brand-gold text-xs md:text-sm uppercase tracking-widest mb-4 opacity-0"
         >
-          Tlemcen · Koudia · Algérie
+          {{ $t('hero.tagline') }}
         </p>
 
         <!-- Heading -->
@@ -81,9 +82,9 @@
           class="font-serif text-white leading-tight mb-6 opacity-0"
           style="font-size: clamp(2.4rem, 6vw, 5rem);"
         >
-          L'excellence<br/>
-          <span class="text-brand-red">automobile</span><br/>
-          à votre portée
+          {{ $t('hero.heading1') }}<br/>
+          <span class="text-brand-red">{{ $t('hero.heading2') }}</span><br/>
+          {{ $t('hero.heading3') }}
         </h1>
 
         <!-- Subtitle -->
@@ -91,7 +92,7 @@
           ref="subRef"
           class="font-sans text-gray-400 text-base md:text-lg mb-10 opacity-0"
         >
-          Achat · Vente · Échange · Dépôt vente
+          {{ $t('hero.subtitle') }}
         </p>
 
         <!-- Buttons -->
@@ -100,13 +101,13 @@
             to="/inventaire"
             class="bg-brand-red text-white font-sans font-medium text-sm md:text-base px-8 py-4 hover:bg-red-800 transition-colors duration-300 text-center"
           >
-            Voir nos véhicules
+            {{ $t('hero.view_cars') }}
           </RouterLink>
           <RouterLink
             to="/vendre"
             class="border border-brand-gold text-brand-gold font-sans font-medium text-sm md:text-base px-8 py-4 hover:bg-brand-gold hover:text-black transition-all duration-300 text-center"
           >
-            Vendre ma voiture
+            {{ $t('hero.sell_car') }}
           </RouterLink>
         </div>
 
@@ -118,7 +119,7 @@
       ref="scrollRef"
       class="absolute bottom-2 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-30 opacity-0"
     >
-      <span class="font-sans text-gray-600 text-[10px] md:text-xs tracking-widest">DÉFILER</span>
+      <span class="font-sans text-gray-600 text-[10px] md:text-xs tracking-widest">{{ $t('hero.scroll') }}</span>
       <div class="w-px h-8 md:h-14 bg-gradient-to-b from-brand-gold to-transparent animate-pulse" />
     </div>
 
@@ -204,23 +205,23 @@ function getCarStyles() {
   const vw = window.innerWidth
 
   if (vw < 768) {
-    // Mobile: car below text, centered
+    // Mobile: car behind text, centered
     return {
-      top:       'auto',
-      bottom:    '-25%',
-      left:      '0',
-      right:     '10%',
+      top:       '50%',
+      bottom:    'auto',
+      insetInlineStart: '0',
+      insetInlineEnd:   '0',
       margin:    '0 auto',
-      width:     '95vw',
-      maxWidth:  '450px',
+      width:     '110vw',
+      maxWidth:  '500px',
     }
   } else if (vw < 1024) {
     // Tablet: vertically centered
     return {
       top:       '50%',
       bottom:    'auto',
-      left:      'auto',
-      right:     '-5%',
+      insetInlineStart: 'auto',
+      insetInlineEnd:   '-5%',
       margin:    '0',
       width:     '60vw',
     }
@@ -229,8 +230,8 @@ function getCarStyles() {
     return {
       top:       '55%',
       bottom:    'auto',
-      left:      'auto',
-      right:     '1%',
+      insetInlineStart: 'auto',
+      insetInlineEnd:   '1%',
       margin:    '0',
       width:     '50vw',
       maxWidth:  '800px',
@@ -249,12 +250,13 @@ onMounted(() => {
   Object.assign(wrap.style, carStyles)
 
   const isMobile = window.innerWidth < 768
+  const isRtl = document.documentElement.dir === 'rtl'
 
   // Set initial states
   gsap.set(carWrapRef.value, {
-    x:        isMobile ? 0     : '110vw',
-    y:        isMobile ? '30px': '0px',
-    yPercent: isMobile ? 0     : -50,
+    x:        isMobile ? 0     : (isRtl ? '-110vw' : '110vw'),
+    y:        0,
+    yPercent: -50,
     opacity:  0,
     scale:    isMobile ? 0.92  : 1.04,
   })
@@ -389,8 +391,7 @@ onMounted(() => {
     const newStyles = getCarStyles()
     Object.assign(carWrapRef.value.style, newStyles)
     
-    const mobile = window.innerWidth < 768
-    gsap.set(carWrapRef.value, { yPercent: mobile ? 0 : -50 })
+    gsap.set(carWrapRef.value, { yPercent: -50 })
   }
   window.addEventListener('resize', handleResize)
 

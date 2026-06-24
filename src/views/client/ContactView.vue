@@ -213,7 +213,7 @@ const submitted  = ref(false)
 
 const whatsappUrl = computed(() => {
   const message = t('whatsapp.message')
-  return `https://wa.me/213770130025?text=${encodeURIComponent(message)}`
+  return `https://wa.me/213780821358?text=${encodeURIComponent(message)}`
 })
 
 async function submitContact() {

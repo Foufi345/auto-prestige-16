@@ -19,10 +19,12 @@
     </div>
 
     <nav class="flex flex-col gap-1 flex-1">
-      <router-link to="/admin/dashboard" class="nav-link" @click="$emit('close')">📊 Tableau de bord</router-link>
-      <router-link to="/admin/cars" class="nav-link" @click="$emit('close')">🚗 Véhicules</router-link>
-      <router-link to="/admin/proposals" class="nav-link" @click="$emit('close')">📥 Propositions</router-link>
-      <router-link to="/admin/analytics" class="nav-link" @click="$emit('close')">📈 Analytique</router-link>
+      <router-link to="/admino139/dashboard" class="nav-link" @click="$emit('close')">📊 Tableau de bord</router-link>
+      <router-link to="/admino139/cars" class="nav-link" @click="$emit('close')">🚗 Véhicules</router-link>
+      <router-link to="/admino139/proposals" class="nav-link" @click="$emit('close')">📥 Propositions</router-link>
+      <router-link to="/admino139/achats" class="nav-link" @click="$emit('close')">🤝 Achats</router-link>
+      <router-link to="/admino139/ventes" class="nav-link" @click="$emit('close')">💰 Ventes</router-link>
+      <router-link to="/admino139/analytics" class="nav-link" @click="$emit('close')">📈 Analytique</router-link>
     </nav>
 
     <button @click="logout" class="text-gray-400 hover:text-brand-red text-sm transition mt-8 text-left">
@@ -47,7 +49,7 @@ defineEmits(['close'])
 const router = useRouter()
 const logout = async () => {
   await supabase.auth.signOut()
-  router.push('/admin/login')
+  router.push('/admino139/login')
 }
 </script>
 
