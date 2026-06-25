@@ -9,9 +9,7 @@
 
       <!-- LOGO -->
       <RouterLink to="/" class="flex-shrink-0">
-        <span class="font-serif text-lg text-white tracking-wide">
-          AUTO <span class="text-brand-red">OUEST</span> PLUS 13
-        </span>
+        <img src="/logo-ouest-plus-13.svg" alt="Auto Ouest Plus 13 Logo" class="h-8 md:h-10 w-auto object-contain drop-shadow-lg">
       </RouterLink>
 
       <!-- DESKTOP NAV -->
