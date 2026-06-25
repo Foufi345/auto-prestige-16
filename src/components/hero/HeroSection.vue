@@ -31,9 +31,9 @@
       "
     />
 
-    <!-- ─── LEFT GRADIENT OVERLAY (text readable) ─── -->
+    <!-- ─── DESKTOP GRADIENT OVERLAY (text readable) ─── -->
     <div
-      class="absolute inset-0 z-20 pointer-events-none"
+      class="absolute inset-0 z-20 pointer-events-none hidden md:block"
       :style="`
         background: linear-gradient(
           to ${$i18n.locale === 'ar' ? 'left' : 'right'},
@@ -44,6 +44,21 @@
           rgba(10,10,10,0)    100%
         );
       `"
+    />
+
+    <!-- ─── MOBILE GRADIENT OVERLAY (Always bright on front of car) ─── -->
+    <div
+      class="absolute inset-0 z-20 pointer-events-none md:hidden"
+      style="
+        background: linear-gradient(
+          to left,
+          rgba(10,10,10,1)    0%,
+          rgba(10,10,10,0.92) 30%,
+          rgba(10,10,10,0.55) 58%,
+          rgba(10,10,10,0.1)  80%,
+          rgba(10,10,10,0)    100%
+        );
+      "
     />
 
     <!-- ─── THE AUDI RS6 CAR ─── -->
@@ -212,8 +227,8 @@ function getCarStyles() {
       insetInlineStart: '0',
       insetInlineEnd:   '0',
       margin:    '0 auto',
-      width:     '110vw',
-      maxWidth:  '500px',
+      width:     '90vw',
+      maxWidth:  '420px',
     }
   } else if (vw < 1024) {
     // Tablet: vertically centered

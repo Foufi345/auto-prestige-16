@@ -61,6 +61,9 @@
         <span v-if="car.fuel_type" class="font-sans text-xs text-gray-500 bg-brand-input px-2 py-1 rounded">
           {{ car.fuel_type }}
         </span>
+        <span v-if="car.transmission" class="font-sans text-xs text-gray-500 bg-brand-input px-2 py-1 rounded">
+          {{ car.transmission }}
+        </span>
         <span v-if="car.body_type" class="font-sans text-xs text-gray-500 bg-brand-input px-2 py-1 rounded">
           {{ car.body_type }}
         </span>
