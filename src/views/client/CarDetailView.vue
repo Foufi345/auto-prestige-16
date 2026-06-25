@@ -7,60 +7,69 @@
       <div class="w-10 h-10 border-2 border-brand-red border-t-transparent rounded-full animate-spin"></div>
     </div>
 
-    <div v-else-if="car">
+    <div v-else-if="car" class="pt-32 pb-16 px-4 md:px-8 lg:px-16">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-start ltr:text-left rtl:text-right">
+          
+          <!-- Left: Image Gallery -->
+          <div class="relative h-[70vh] w-[70vh] lg:h-[85vh] lg:w-[85vh] bg-brand-gray overflow-hidden select-none rounded-2xl border border-white/10"
+            @touchstart="onTouchStart"
+            @touchend="onTouchEnd">
 
-      <!-- Image Gallery -->
-      <div class="relative w-full h-[55vh] md:h-[70vh] bg-brand-gray overflow-hidden select-none"
-        @touchstart="onTouchStart"
-        @touchend="onTouchEnd">
+            <!-- Images -->
+            <div class="absolute inset-0 flex transition-transform duration-500 ease-out"
+              :style="{ transform: `translateX(-${currentImage * 100}%)` }">
+              <div
+                v-for="(img, i) in car.images"
+                :key="i"
+                class="relative w-full h-full flex-shrink-0 flex items-center justify-center overflow-hidden bg-brand-black"
+              >
+                <!-- Blurred background for modern look -->
+                <img 
+                  :src="getCarImageUrl(img, { width: 400, height: 300 })" 
+                  class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-30 scale-110"
+                  alt=""
+                />
+                <!-- Crisp constrained image -->
+                <img
+                  :src="getCarImageUrl(img, { width: 1600, height: 1600 })"
+                  class="relative z-10 w-full h-full object-contain max-w-5xl p-3 md:p-8 lg:p-3 drop-shadow-2xl"
+                  :alt="car.make + ' ' + car.model"
+                />
+              </div>
+              <!-- Fallback if no images -->
+              <div v-if="!car.images?.length" class="w-full h-full flex-shrink-0 flex items-center justify-center text-gray-600 text-6xl">🚗</div>
+            </div>
 
-        <!-- Images -->
-        <div class="absolute inset-0 flex transition-transform duration-500 ease-out"
-          :style="{ transform: `translateX(-${currentImage * 100}%)`, width: `${(car.images?.length || 1) * 100}%` }">
-          <img
-            v-for="(img, i) in car.images"
-            :key="i"
-            :src="getCarImageUrl(img, { width: 1600, height: 900 })"
-            class="h-full object-cover"
-            :style="{ width: `${100 / (car.images?.length || 1)}%` }"
-          />
-          <!-- Fallback if no images -->
-          <div v-if="!car.images?.length" class="w-full h-full flex items-center justify-center text-gray-600 text-6xl">🚗</div>
-        </div>
+            <!-- Gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent pointer-events-none" />
 
-        <!-- Gradient overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent pointer-events-none" />
+            <!-- Nav arrows (desktop) -->
+            <button v-if="car.images?.length > 1" @click="prevImage"
+              class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition hidden md:flex z-20">
+              ‹
+            </button>
+            <button v-if="car.images?.length > 1" @click="nextImage"
+              class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition hidden md:flex z-20">
+              ›
+            </button>
 
-        <!-- Nav arrows (desktop) -->
-        <button v-if="car.images?.length > 1" @click="prevImage"
-          class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition hidden md:flex">
-          ‹
-        </button>
-        <button v-if="car.images?.length > 1" @click="nextImage"
-          class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition hidden md:flex">
-          ›
-        </button>
+            <!-- Dot indicators -->
+            <div v-if="car.images?.length > 1" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+              <button v-for="(_, i) in car.images" :key="i" @click="currentImage = i"
+                class="w-2 h-2 rounded-full transition-all"
+                :class="currentImage === i ? 'bg-brand-gold w-6' : 'bg-white/40'" />
+            </div>
 
-        <!-- Dot indicators -->
-        <div v-if="car.images?.length > 1" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-          <button v-for="(_, i) in car.images" :key="i" @click="currentImage = i"
-            class="w-2 h-2 rounded-full transition-all"
-            :class="currentImage === i ? 'bg-brand-gold w-6' : 'bg-white/40'" />
-        </div>
+            <!-- Image counter -->
+            <div class="absolute top-4 right-4 bg-black/60 text-white text-xs px-3 py-1 rounded-full z-20">
+              {{ currentImage + 1 }} / {{ car.images?.length || 1 }}
+            </div>
+          </div>
 
-        <!-- Image counter -->
-        <div class="absolute top-4 right-4 bg-black/60 text-white text-xs px-3 py-1 rounded-full">
-          {{ currentImage + 1 }} / {{ car.images?.length || 1 }}
-        </div>
-      </div>
-
-      <!-- Main content -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-32 md:pb-10">
-        <div class="md:grid md:grid-cols-3 md:gap-10">
-
-          <!-- Left: Details -->
-          <div class="md:col-span-2 space-y-8">
-
+          <!-- Right: Details -->
+          <div class="mt-10 lg:mt-0 space-y-8">
             <!-- Title + Price -->
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div>
@@ -72,12 +81,30 @@
                 </h1>
                 <p class="text-gray-400 text-lg mt-1">{{ car.year }}</p>
               </div>
-              <div class="text-right">
-                <p class="text-brand-red font-serif text-3xl md:text-4xl">
+              <div class="ltr:sm:text-right rtl:sm:text-left">
+                <p class="text-brand-red font-serif text-3xl md:text-4xl whitespace-nowrap">
                   {{ Number(car.price).toLocaleString('fr-DZ') }}
                 </p>
                 <p class="text-gray-400 text-sm">DZD</p>
               </div>
+            </div>
+
+            <!-- CTA Box (Desktop & Tablet) -->
+            <div class="bg-brand-gray border border-white/10 rounded-xl p-6 space-y-4 hidden md:block">
+              <a :href="whatsappLink" target="_blank"
+                class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-medium transition w-full">
+                💬 Contacter sur WhatsApp
+              </a>
+
+              <a :href="`tel:0770676795`"
+                class="flex items-center justify-center gap-2 border border-white/20 hover:border-brand-gold text-white py-3 rounded-lg font-medium transition w-full">
+                📞 Appeler maintenant
+              </a>
+
+              <router-link to="/sell"
+                class="flex items-center justify-center gap-2 border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-black py-3 rounded-lg font-medium transition w-full text-sm">
+                🚗 Proposer votre véhicule
+              </router-link>
             </div>
 
             <!-- Specs Grid -->
@@ -106,30 +133,6 @@
               <span v-if="shareCopied" class="text-brand-gold text-sm">Lien copié !</span>
             </div>
           </div>
-
-          <!-- Right: Sticky CTA (desktop) -->
-          <div class="hidden md:block">
-            <div class="sticky top-24 bg-brand-gray border border-white/10 rounded-xl p-6 space-y-4">
-              <p class="text-white font-serif text-xl">{{ car.make }} {{ car.model }} {{ car.year }}</p>
-              <p class="text-brand-red font-serif text-2xl">{{ Number(car.price).toLocaleString('fr-DZ') }} DZD</p>
-
-              <a :href="whatsappLink" target="_blank"
-                class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-medium transition w-full">
-                💬 Contacter sur WhatsApp
-              </a>
-
-              <a :href="`tel:+2130770130025`"
-                class="flex items-center justify-center gap-2 border border-white/20 hover:border-brand-gold text-white py-3 rounded-lg font-medium transition w-full">
-                📞 Appeler maintenant
-              </a>
-
-              <router-link to="/sell"
-                class="flex items-center justify-center gap-2 border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-black py-3 rounded-lg font-medium transition w-full text-sm">
-                🚗 Proposer votre véhicule
-              </router-link>
-            </div>
-          </div>
-
         </div>
 
         <!-- Similar vehicles -->
@@ -161,7 +164,7 @@
           class="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white py-3 rounded-lg font-medium text-sm">
           💬 WhatsApp
         </a>
-        <a href="tel:+2130770130025"
+        <a href="tel:0770676795"
           class="flex-1 flex items-center justify-center gap-2 border border-white/20 text-white py-3 rounded-lg font-medium text-sm">
           📞 Appeler
         </a>
@@ -230,7 +233,7 @@ const whatsappLink = computed(() => {
   const msg = encodeURIComponent(
     `Bonjour Auto Ouest Plus 13, je suis intéressé(e) par le ${car.value?.make} ${car.value?.model} ${car.value?.year} à ${Number(car.value?.price).toLocaleString('fr-DZ')} DZD.`
   )
-  return `https://wa.me/2130770130025?text=${msg}`
+  return `https://wa.me/213770312951?text=${msg}`
 })
 
 const shareVehicle = async () => {

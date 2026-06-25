@@ -83,6 +83,28 @@
                 <option value="Cabriolet">{{ t('inventory.body_cabriolet') }}</option>
               </select>
             </div>
+
+            <!-- BOÎTE DE VITESSES -->
+            <div>
+              <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_transmission') }}</label>
+              <select v-model="filters.transmission" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors">
+                <option value="">{{ t('inventory.option_all_transmissions') }}</option>
+                <option value="Automatique">{{ t('inventory.transmission_auto') }}</option>
+                <option value="Manuelle">{{ t('inventory.transmission_manual') }}</option>
+              </select>
+            </div>
+
+            <!-- BUDGET MIN -->
+            <div>
+              <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_price_min') }}</label>
+              <input v-model.number="filters.priceMin" type="number" placeholder="Ex: 2000000" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors" />
+            </div>
+
+            <!-- BUDGET MAX -->
+            <div>
+              <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_price_max') }}</label>
+              <input v-model.number="filters.priceMax" type="number" placeholder="Ex: 8000000" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors" />
+            </div>
           </div>
 
           <div class="flex items-center justify-between pt-4 mt-4 border-t border-brand-border">
@@ -154,7 +176,10 @@ const filters = ref({
   fuelType: '', 
   yearMin: null, 
   yearMax: null, 
-  bodyType: '' 
+  bodyType: '',
+  priceMin: null,
+  priceMax: null,
+  transmission: ''
 })
 
 const availableMakes = computed(() =>
@@ -178,6 +203,9 @@ const filteredCars = computed(() => {
     if (f.yearMin && car.year < f.yearMin) return false
     if (f.yearMax && car.year > f.yearMax) return false
     if (f.bodyType && car.body_type !== f.bodyType) return false
+    if (f.priceMin && car.price < f.priceMin) return false
+    if (f.priceMax && car.price > f.priceMax) return false
+    if (f.transmission && car.transmission !== f.transmission) return false
     return true
   })
 })
@@ -193,7 +221,7 @@ const sortedCars = computed(() => {
 })
 
 function resetFilters() {
-  filters.value = { make: '', model: '', fuelType: '', yearMin: null, yearMax: null, bodyType: '' }
+  filters.value = { make: '', model: '', fuelType: '', yearMin: null, yearMax: null, bodyType: '', priceMin: null, priceMax: null, transmission: '' }
   sortBy.value = 'recent'
 }
 
