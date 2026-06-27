@@ -11,11 +11,8 @@
     <div class="relative z-10 w-full max-w-md">
 
       <!-- Brand header above card -->
-      <div class="text-center mb-8">
-        <p class="font-serif text-2xl text-white tracking-wide">
-          AUTO <span class="text-brand-red">OUEST</span> PLUS 13
-        </p>
-        <div class="w-16 h-0.5 bg-brand-red mx-auto mt-3" />
+      <div class="text-center mb-8 flex flex-col items-center">
+        <img src="/logo-ouest-plus-13.svg" alt="Auto Ouest Plus 13 Logo" class="h-16 w-auto object-contain drop-shadow-lg">
       </div>
 
       <!-- Card -->
