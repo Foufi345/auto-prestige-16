@@ -5,9 +5,7 @@
 
         <!-- Col 1: Brand -->
         <div class="text-center md:ltr:text-left md:rtl:text-right">
-          <p class="font-serif text-lg text-white mb-4">
-            AUTO <span class="text-brand-red">OUEST</span> PLUS 13
-          </p>
+          <img src="/logo-ouest-plus-13.svg" alt="Auto Ouest Plus 13 Logo" class="h-10 w-auto object-contain mb-4 mx-auto md:mx-0">
           <p class="font-sans text-gray-500 text-sm leading-relaxed whitespace-pre-line">
             {{ t('footer.tagline') }}
           </p>
