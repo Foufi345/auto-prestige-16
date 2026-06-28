@@ -45,13 +45,13 @@
             <!-- Gradient overlay -->
             <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent pointer-events-none" />
 
-            <!-- Nav arrows (desktop) -->
+            <!-- Nav arrows -->
             <button v-if="car.images?.length > 1" @click="prevImage"
-              class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition hidden md:flex z-20">
+              class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition z-20">
               ‹
             </button>
             <button v-if="car.images?.length > 1" @click="nextImage"
-              class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition hidden md:flex z-20">
+              class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition z-20">
               ›
             </button>
 
