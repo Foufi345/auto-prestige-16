@@ -178,7 +178,6 @@
     </div>
 
     <FooterSection />
-    <WhatsAppButton />
   </div>
 </template>
 
@@ -188,7 +187,6 @@ import { useRoute } from 'vue-router'
 import { supabase } from '@/lib/supabase'
 import { getCarImageUrl } from '@/lib/cloudinary'
 import NavBar from '@/components/ui/NavBar.vue'
-import WhatsAppButton from '@/components/ui/WhatsAppButton.vue'
 import FooterSection from '@/components/ui/FooterSection.vue'
 
 const route = useRoute()
