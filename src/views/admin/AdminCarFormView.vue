@@ -224,14 +224,11 @@
                   class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
                 >
                   <option value="">Choisir...</option>
-                  <option>SUV</option>
-                  <option>Berline</option>
-                  <option>Coupé</option>
-                  <option>Break</option>
-                  <option>Citadine</option>
+                  <option>Citadine</option><option>Compacte</option>
+                  <option>Berline</option><option>SUV / Crossover</option><option>Break</option><option>Coupé</option>
                   <option>Cabriolet</option>
-                  <option>Monospace</option>
-                  <option>Pick-up</option>
+                  <option>Monospace / Famille</option>
+                  <option>Pick-up</option><option>Utilitaire</option>
                 </select>
               </div>
 
@@ -330,7 +327,7 @@
           </div>
 
           <!-- SECTION 4: Photos -->
-          <div class="bg-brand-gray border border-brand-border rounded-xl p-6">
+          <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-6">
             <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-2">
               PHOTOS DU VÉHICULE
             </p>
@@ -338,113 +335,7 @@
               La première photo sera utilisée comme photo principale sur les listes et la fiche.
             </p>
 
-            <!-- Upload zone -->
-            <div
-              @click="openUploadWidget"
-              class="border-2 border-dashed border-brand-border rounded-xl p-8 text-center hover:border-brand-gold transition-colors cursor-pointer group mb-5"
-            >
-              <svg class="mx-auto mb-3 text-gray-600 group-hover:text-brand-gold transition-colors"
-                xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-              <p class="font-sans text-white text-sm group-hover:text-brand-gold transition-colors mb-1">
-                Cliquer pour ajouter des photos
-              </p>
-              <p class="font-sans text-gray-600 text-xs">
-                JPEG · PNG · Max 10 photos · 5MB par photo · Powered by Cloudinary
-              </p>
-            </div>
-
-            <!-- Photo grid -->
-            <div
-              v-if="form.images.length > 0"
-              class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3"
-            >
-              <div
-                v-for="(img, i) in form.images"
-                :key="img"
-                class="relative aspect-square rounded-lg overflow-hidden group/img border border-brand-border"
-              >
-                <img
-                  :src="thumbUrl(img)"
-                  class="w-full h-full object-cover"
-                  alt="photo"
-                />
-
-                <!-- Main photo badge -->
-                <div v-if="i === 0"
-                  class="absolute bottom-0 inset-x-0 bg-brand-gold text-black font-sans text-xs text-center py-0.5 font-medium">
-                  Principale
-                </div>
-
-                <!-- Hover overlay with actions -->
-                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1">
-
-                  <!-- Move left -->
-                  <button
-                    v-if="i > 0"
-                    @click.stop="moveImage(i, i - 1)"
-                    class="w-6 h-6 rounded bg-white/20 hover:bg-white/40 text-white flex items-center justify-center transition-colors"
-                    title="Déplacer à gauche"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2.5"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="15 18 9 12 15 6"/>
-                    </svg>
-                  </button>
-
-                  <!-- Remove -->
-                  <button
-                    @click.stop="removeImage(i)"
-                    class="w-6 h-6 rounded bg-red-600/80 hover:bg-red-600 text-white flex items-center justify-center transition-colors"
-                    title="Supprimer"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2.5"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="18" y1="6" x2="6" y2="18"/>
-                      <line x1="6"  y1="6" x2="18" y2="18"/>
-                    </svg>
-                  </button>
-
-                  <!-- Move right -->
-                  <button
-                    v-if="i < form.images.length - 1"
-                    @click.stop="moveImage(i, i + 1)"
-                    class="w-6 h-6 rounded bg-white/20 hover:bg-white/40 text-white flex items-center justify-center transition-colors"
-                    title="Déplacer à droite"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2.5"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 18 15 12 9 6"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Add more tile -->
-              <div
-                v-if="form.images.length < 10"
-                @click="openUploadWidget"
-                class="aspect-square rounded-lg border-2 border-dashed border-brand-border flex items-center justify-center cursor-pointer hover:border-brand-gold transition-colors"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                  fill="none" stroke="#444" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"/>
-                  <line x1="5"  y1="12" x2="19" y2="12"/>
-                </svg>
-              </div>
-            </div>
-
-            <p class="font-sans text-gray-600 text-xs mt-3">
-              {{ form.images.length }} / 10 photo(s) — Survolez une photo pour la déplacer ou la supprimer
-            </p>
+            <CarImageUploader v-model="form.images" :max-files="10" />
           </div>
 
           <!-- DANGER ZONE (edit mode only) -->
@@ -629,6 +520,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AdminLayout from '../../components/admin/AdminLayout.vue'
+import CarImageUploader from '../../components/ui/CarImageUploader.vue'
 import { supabase } from '../../lib/supabase.js'
 
 // ─── Router ────────────────────────────────────────────────────────────────
@@ -810,55 +702,10 @@ async function deleteCar() {
   router.push('/admino139/voitures')
 }
 
-// ─── Cloudinary upload widget ───────────────────────────────────────────────
-function openUploadWidget() {
-  if (!window.cloudinary) {
-    validationError.value = 'Widget Cloudinary non disponible. Vérifiez que le script est chargé dans index.html.'
-    return
-  }
-  const remaining = 10 - form.images.length
-  if (remaining <= 0) {
-    validationError.value = 'Maximum 10 photos atteint.'
-    return
-  }
-  window.cloudinary.openUploadWidget(
-    {
-      cloudName:    CLOUD,
-      uploadPreset: UPLOAD_PRESET,
-      sources:      ['local', 'camera'],
-      multiple:     true,
-      maxFiles:     remaining,
-      maxFileSize:  5000000,
-      resourceType: 'image',
-      folder:       'auto-ouest-plus/cars',
-      cropping:     false,
-    },
-    (error, result) => {
-      if (error) {
-        console.error('Upload error:', error)
-        return
-      }
-      if (result.event === 'success') {
-        form.images.push(result.info.public_id)
-      }
-    }
-  )
-}
-
 // ─── Image helpers ──────────────────────────────────────────────────────────
-function removeImage(index) {
-  form.images.splice(index, 1)
-}
-
-function moveImage(from, to) {
-  const arr = [...form.images]
-  const item = arr.splice(from, 1)[0]
-  arr.splice(to, 0, item)
-  form.images = arr
-}
-
 function thumbUrl(publicId) {
-  return `https://res.cloudinary.com/${CLOUD}/image/upload/f_auto,q_auto,w_200,h_200,c_fill/${publicId}`
+  const cloud = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
+  return `https://res.cloudinary.com/${cloud}/image/upload/f_auto,q_auto,w_200,h_200,c_fill/${publicId}`
 }
 
 function fmtPrice(n) {

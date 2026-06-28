@@ -219,14 +219,11 @@
                 <label class="block text-gray-400 text-xs mb-1.5">Carrosserie</label>
                 <select v-model="form.car_body_type" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors">
                   <option value="">Choisir...</option>
-                  <option>SUV</option>
-                  <option>Berline</option>
-                  <option>Coupé</option>
-                  <option>Break</option>
-                  <option>Citadine</option>
+                  <option>Citadine</option><option>Compacte</option>
+                  <option>Berline</option><option>SUV / Crossover</option><option>Break</option><option>Coupé</option>
                   <option>Cabriolet</option>
-                  <option>Monospace</option>
-                  <option>Pick-up</option>
+                  <option>Monospace / Famille</option>
+                  <option>Pick-up</option><option>Utilitaire</option>
                 </select>
               </div>
               <div>
