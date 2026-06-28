@@ -13,7 +13,7 @@
         <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-start ltr:text-left rtl:text-right">
           
           <!-- Left: Image Gallery -->
-          <div class="relative h-[70vh] w-[70vh] lg:h-[85vh] lg:w-[85vh] bg-brand-gray overflow-hidden select-none rounded-2xl border border-white/10"
+          <div class="relative w-full aspect-[4/3] lg:aspect-square max-h-[85vh] bg-brand-gray overflow-hidden select-none rounded-2xl border border-white/10"
             @touchstart="onTouchStart"
             @touchend="onTouchEnd">
 
