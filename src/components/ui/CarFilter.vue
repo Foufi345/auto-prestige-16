@@ -60,8 +60,11 @@
         <select v-model="filters.bodyType"
           class="bg-black/40 text-white border border-white/20 rounded px-2 py-2 text-sm w-full">
           <option value="">Tous</option>
-          <option>SUV</option><option>Berline</option>
-          <option>Coupé</option><option>Break</option><option>Cabriolet</option>
+          <option>Citadine</option><option>Compacte</option>
+          <option>Berline</option><option>SUV / Crossover</option><option>Break</option><option>Coupé</option>
+          <option>Cabriolet</option>
+          <option>Monospace / Famille</option>
+          <option>Pick-up</option><option>Utilitaire</option>
         </select>
       </div>
     </div>

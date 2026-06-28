@@ -110,20 +110,15 @@
         <!-- Photos -->
         <div v-if="p.images && p.images.length > 0" class="flex gap-2 mb-3 flex-wrap">
           <div
-            v-for="(img, idx) in p.images.slice(0, 4)" :key="idx"
-            class="relative w-20 h-14 rounded-lg overflow-hidden bg-brand-input flex-shrink-0"
+            v-for="(img, idx) in p.images" :key="idx"
+            @click="openGallery(p.images, idx)"
+            class="relative w-20 h-14 rounded-lg overflow-hidden bg-brand-input flex-shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
           >
             <img
               :src="thumbUrl(img)"
               class="w-full h-full object-cover"
               alt="photo"
             />
-            <div
-              v-if="idx === 3 && p.images.length > 4"
-              class="absolute inset-0 bg-black/65 flex items-center justify-center font-sans text-white text-xs font-bold"
-            >
-              +{{ p.images.length - 4 }}
-            </div>
           </div>
         </div>
         <p v-else class="font-sans text-gray-600 text-xs italic mb-3">Aucune photo jointe.</p>
@@ -210,9 +205,61 @@
             Appeler
           </a>
 
+          <!-- Delete — always shown -->
+          <button
+            @click="deleteProposal(p.id)"
+            class="inline-flex items-center gap-1.5 bg-brand-input border border-red-900/30 text-red-500 font-sans text-sm px-4 py-2 rounded-lg hover:bg-red-900/20 hover:text-red-400 transition-all ml-auto"
+            title="Supprimer la proposition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+            </svg>
+            Supprimer
+          </button>
         </div>
       </div>
     </div>
+
+    <!-- Gallery Modal -->
+    <Teleport to="body">
+      <div
+        v-if="isGalleryOpen"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+      >
+        <button @click="closeGallery" class="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors z-50">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+
+        <button
+          v-if="galleryIndex > 0"
+          @click="prevImage"
+          class="absolute left-4 text-white hover:text-gray-300 p-2 transition-colors z-50"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <img
+          :src="fullUrl(galleryImages[galleryIndex])"
+          class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+          alt="Photo en plein écran"
+        />
+
+        <button
+          v-if="galleryIndex < galleryImages.length - 1"
+          @click="nextImage"
+          class="absolute right-4 text-white hover:text-gray-300 p-2 transition-colors z-50"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white font-sans text-sm bg-black/60 px-4 py-1.5 rounded-full backdrop-blur">
+          {{ galleryIndex + 1 }} / {{ galleryImages.length }}
+        </div>
+      </div>
+    </Teleport>
 
   </AdminLayout>
 </template>
@@ -227,6 +274,33 @@ const proposals    = ref([])
 const loading      = ref(true)
 const activeFilter = ref('all')
 const notesMap     = ref({})
+
+const isGalleryOpen = ref(false)
+const galleryImages = ref([])
+const galleryIndex  = ref(0)
+
+function openGallery(images, index = 0) {
+  galleryImages.value = images
+  galleryIndex.value = index
+  isGalleryOpen.value = true
+}
+function closeGallery() {
+  isGalleryOpen.value = false
+  galleryImages.value = []
+}
+function nextImage() {
+  if (galleryIndex.value < galleryImages.value.length - 1) {
+    galleryIndex.value++
+  }
+}
+function prevImage() {
+  if (galleryIndex.value > 0) {
+    galleryIndex.value--
+  }
+}
+function fullUrl(id) {
+  return `https://res.cloudinary.com/${CLOUD}/image/upload/f_auto,q_auto,w_1200,c_limit/${id}`
+}
 
 const filterOptions = [
   { label: 'Toutes',     value: 'all'      },
@@ -279,6 +353,21 @@ async function saveNote(id) {
   await supabase.from('proposals')
     .update({ admin_notes: notesMap.value[id] })
     .eq('id', id)
+}
+
+async function deleteProposal(id) {
+  if (!window.confirm('Voulez-vous vraiment supprimer cette proposition définitivement ?')) return
+
+  const { error } = await supabase.from('proposals').delete().eq('id', id)
+  if (error) {
+    console.error('Erreur lors de la suppression :', error)
+    alert('Erreur lors de la suppression de la proposition.')
+    return
+  }
+  
+  // Remove from local state
+  proposals.value = proposals.value.filter(p => p.id !== id)
+  delete notesMap.value[id]
 }
 
 function waLink(p) {

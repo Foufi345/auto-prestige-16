@@ -75,12 +75,11 @@
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_body') }}</label>
               <select v-model="filters.bodyType" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors">
                 <option value="">{{ t('inventory.option_all_bodies') }}</option>
-                <option value="SUV">{{ t('inventory.body_suv') }}</option>
-                <option value="Berline">{{ t('inventory.body_berline') }}</option>
-                <option value="Coupé">{{ t('inventory.body_coupe') }}</option>
-                <option value="Break">{{ t('inventory.body_break') }}</option>
-                <option value="Citadine">{{ t('inventory.body_citadine') }}</option>
-                <option value="Cabriolet">{{ t('inventory.body_cabriolet') }}</option>
+                <option>Citadine</option><option>Compacte</option>
+                <option>Berline</option><option>SUV / Crossover</option><option>Break</option><option>Coupé</option>
+                <option>Cabriolet</option>
+                <option>Monospace / Famille</option>
+                <option>Pick-up</option><option>Utilitaire</option>
               </select>
             </div>
 

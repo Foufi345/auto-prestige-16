@@ -260,79 +260,7 @@
             <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step3_title') }}</p>
           </div>
 
-          <!-- Upload zone -->
-          <div
-            class="border-2 border-dashed border-brand-border rounded-xl p-10 text-center hover:border-brand-gold transition-colors cursor-pointer group"
-            @click="openWidget"
-          >
-            <svg class="mx-auto mb-3 text-gray-600 group-hover:text-brand-gold transition-colors"
-              xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-            <p class="font-sans text-white text-sm mb-1 group-hover:text-brand-gold transition-colors">
-              {{ t('sell_page.upload_click') }}
-            </p>
-            <p class="font-sans text-gray-600 text-xs">
-              {{ t('sell_page.upload_hint') }}
-            </p>
-            <p class="font-sans text-gray-700 text-xs mt-2">Powered by Cloudinary</p>
-          </div>
-
-          <!-- Photo tips -->
-          <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <div v-for="tip in photoTips" :key="tip"
-              class="flex items-center gap-1.5 font-sans text-gray-600 text-xs">
-              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24"
-                fill="none" stroke="#C9A84C" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              {{ tip }}
-            </div>
-          </div>
-
-          <!-- Preview grid -->
-          <div v-if="uploadedImages.length > 0"
-            class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mt-5">
-            <div
-              v-for="(img, i) in uploadedImages" :key="i"
-              class="relative aspect-square rounded-lg overflow-hidden group/img"
-            >
-              <img
-                :src="thumbUrl(img)"
-                class="w-full h-full object-cover"
-                alt="photo"
-              />
-              <!-- First image badge -->
-              <div v-if="i === 0"
-                class="absolute bottom-0 inset-x-0 bg-brand-gold text-black font-sans text-xs text-center py-0.5">
-                {{ t('sell_page.badge_main') }}
-              </div>
-              <!-- Remove button -->
-              <button
-                @click="uploadedImages.splice(i, 1)"
-                class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity hover:bg-red-500"
-              >
-                ×
-              </button>
-            </div>
-            <!-- Add more -->
-            <div
-              v-if="uploadedImages.length < 10"
-              @click="openWidget"
-              class="aspect-square rounded-lg border-2 border-dashed border-brand-border flex items-center justify-center cursor-pointer hover:border-brand-gold transition-colors"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                fill="none" stroke="#444" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5"  y1="12" x2="19" y2="12"/>
-              </svg>
-            </div>
-          </div>
+          <CarImageUploader v-model="uploadedImages" :max-files="10" />
         </div>
 
         <!-- Error -->
@@ -385,6 +313,7 @@
 import { ref, reactive, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import CarImageUploader from '../../components/ui/CarImageUploader.vue'
 import NavBar from '../../components/ui/NavBar.vue'
 import FooterSection from '../../components/ui/FooterSection.vue'
 import WhatsAppButton from '../../components/ui/WhatsAppButton.vue'
@@ -399,6 +328,8 @@ const submitted      = ref(false)
 const submitting     = ref(false)
 const errorMsg       = ref('')
 const uploadedImages = ref([])
+// Note: CarImageUploader now manages uploads internally and emits public_ids via v-model.
+// uploadedImages will contain the array of Cloudinary public_ids when images are done uploading.
 const currentStep    = ref(0)
 
 const steps = computed(() => [
@@ -440,31 +371,7 @@ const photoTips = computed(() => [
   t('sell_page.tip4'), t('sell_page.tip5'), t('sell_page.tip6'),
 ])
 
-function openWidget() {
-  if (!window.cloudinary) {
-    errorMsg.value = t('sell_page.err_cloudinary')
-    return
-  }
-  window.cloudinary.openUploadWidget(
-    {
-      cloudName:    CLOUD,
-      uploadPreset: UPLOAD_PRESET,
-      sources:      ['local', 'camera'],
-      multiple:     true,
-      maxFiles:     10 - uploadedImages.value.length,
-      maxFileSize:  5000000,
-      resourceType: 'image',
-      folder:       'auto-ouest-plus/proposals',
-      cropping:     false,
-    },
-    (error, result) => {
-      if (error) { console.error('Upload error:', error); return }
-      if (result.event === 'success') {
-        uploadedImages.value.push(result.info.public_id)
-      }
-    }
-  )
-}
+
 
 async function submitProposal() {
   errorMsg.value = ''
