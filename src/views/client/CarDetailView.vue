@@ -139,21 +139,7 @@
         <div v-if="similarCars.length" class="mt-16">
           <h2 class="font-serif text-white text-2xl mb-6">Véhicules similaires</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="similar in similarCars" :key="similar.id"
-              class="bg-brand-gray border border-white/10 rounded-xl overflow-hidden hover:border-brand-gold/40 transition group cursor-pointer"
-              @click="$router.push(`/cars/${similar.id}`)">
-              <div class="h-48 overflow-hidden">
-                <img v-if="similar.images?.length"
-                  :src="getCarImageUrl(similar.images[0], { width: 600, height: 400 })"
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                <div v-else class="w-full h-full flex items-center justify-center text-gray-600 text-4xl bg-brand-black/40">🚗</div>
-              </div>
-              <div class="p-4">
-                <p class="text-white font-medium">{{ similar.make }} {{ similar.model }}</p>
-                <p class="text-gray-400 text-sm">{{ similar.year }} · {{ similar.mileage?.toLocaleString() }} km</p>
-                <p class="text-brand-red font-serif text-lg mt-1">{{ Number(similar.price).toLocaleString('fr-DZ') }} DZD</p>
-              </div>
-            </div>
+            <CarCard v-for="similar in similarCars" :key="similar.id" :car="similar" />
           </div>
         </div>
       </div>
@@ -182,12 +168,13 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { supabase } from '@/lib/supabase'
 import { getCarImageUrl } from '@/lib/cloudinary'
 import NavBar from '@/components/ui/NavBar.vue'
 import FooterSection from '@/components/ui/FooterSection.vue'
+import CarCard from '@/components/ui/CarCard.vue'
 
 const route = useRoute()
 const car = ref(null)
@@ -259,7 +246,7 @@ const fetchSimilarCars = async () => {
   if (!car.value) return
   const { data } = await supabase
     .from('cars')
-    .select('id, make, model, year, price, mileage, images')
+    .select('id, make, model, year, price, mileage, fuel_type, transmission, body_type, condition, status, images, featured')
     .eq('status', 'available')
     .eq('body_type', car.value.body_type)
     .neq('id', car.value.id)
@@ -271,5 +258,16 @@ onMounted(async () => {
   await fetchCar()
   await fetchSimilarCars()
   loading.value = false
+})
+
+watch(() => route.params.id, async (newId) => {
+  if (newId && route.name === 'CarDetail') { // Ensure we are still on the car detail page
+    loading.value = true
+    await fetchCar()
+    await fetchSimilarCars()
+    currentImage.value = 0
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    loading.value = false
+  }
 })
 </script>

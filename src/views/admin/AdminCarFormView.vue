@@ -106,6 +106,18 @@
 
               <div>
                 <label class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1.5 block">
+                  N° de Châssis (VIN)
+                </label>
+                <input
+                  v-model="form.vin"
+                  type="text"
+                  placeholder="Optionnel"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                />
+              </div>
+
+              <div>
+                <label class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1.5 block">
                   Marque *
                 </label>
                 <input
@@ -316,7 +328,7 @@
               </p>
             </div>
             <p class="font-sans text-red-400 text-xs mb-4">
-              ⚠️ Ces notes ne sont JAMAIS affichées aux clients. Protégées par Supabase RLS.
+              ⚠️ Ces notes ne sont JAMAIS affichées aux clients.
             </p>
             <textarea
               v-model="form.admin_notes"
@@ -413,6 +425,9 @@
               </p>
               <p class="font-sans text-brand-red font-bold text-sm mt-1">
                 {{ form.price ? fmtPrice(form.price) + ' DZD' : 'Prix non défini' }}
+              </p>
+              <p v-if="form.vin" class="font-sans text-gray-500 text-xs mt-1 font-mono">
+                VIN: {{ form.vin }}
               </p>
               <div class="flex flex-wrap gap-1.5 mt-3">
                 <span v-if="form.mileage != null"
@@ -547,6 +562,7 @@ const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
 
 // ─── Form data ─────────────────────────────────────────────────────────────
 const form = reactive({
+  vin:          '',
   make:         '',
   model:        '',
   year:         new Date().getFullYear(),
@@ -582,6 +598,7 @@ onMounted(async () => {
   }
 
   // Populate form with fetched data
+  form.vin          = data.vin          || ''
   form.make         = data.make         || ''
   form.model        = data.model        || ''
   form.year         = data.year         || new Date().getFullYear()
@@ -637,6 +654,7 @@ async function saveCar() {
   saving.value = true
 
   const payload = {
+    vin:          form.vin.trim()   || null,
     make:         form.make.trim(),
     model:        form.model.trim(),
     year:         form.year,

@@ -4,11 +4,11 @@
     class="block bg-brand-gray border border-brand-border rounded-xl overflow-hidden hover:border-brand-red transition-colors duration-300 hover:-translate-y-1 transition-transform group ltr:text-left rtl:text-right"
   >
     <!-- Image Area -->
-    <div class="h-48 bg-brand-input relative overflow-hidden">
+    <div class="h-70 sm:h-72 bg-brand-input relative overflow-hidden">
       <!-- Image -->
       <img
         v-if="car.images && car.images.length > 0"
-        :src="getImageUrl(car.images[0], { width: 400, height: 300 })"
+        :src="getImageUrl(car.images[0], { width: 600, height: 450 })"
         :alt="car.make + ' ' + car.model"
         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
       />

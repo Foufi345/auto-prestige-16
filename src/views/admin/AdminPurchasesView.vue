@@ -84,22 +84,22 @@
         <div class="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <!-- Client Details -->
           <div>
-            <p class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1">Client</p>
-            <p class="font-sans text-white font-medium text-sm">{{ purchase.client_name }}</p>
-            <p v-if="purchase.client_phone" class="font-sans text-gray-500 text-xs mt-0.5">{{ purchase.client_phone }}</p>
-            <p v-if="purchase.client_email" class="font-sans text-gray-500 text-xs mt-0.5">{{ purchase.client_email }}</p>
+            <p class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1">Fournisseur</p>
+            <p class="font-sans text-white font-medium text-sm">{{ purchase.supplier_name }}</p>
+            <p v-if="purchase.supplier_phone" class="font-sans text-gray-500 text-xs mt-0.5">{{ purchase.supplier_phone }}</p>
+            <p v-if="purchase.supplier_email" class="font-sans text-gray-500 text-xs mt-0.5">{{ purchase.supplier_email }}</p>
           </div>
           
           <!-- Car Details -->
           <div>
             <p class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1">Véhicule</p>
-            <p class="font-sans text-white font-medium text-sm">{{ purchase.car_make }} {{ purchase.car_model }}</p>
-            <p class="font-sans text-gray-500 text-xs mt-0.5">Année: {{ purchase.car_year }}</p>
+            <p class="font-sans text-white font-medium text-sm">{{ purchase.cars?.make }} {{ purchase.cars?.model }}</p>
+            <p class="font-sans text-gray-500 text-xs mt-0.5">Année: {{ purchase.cars?.year }}</p>
             <div class="flex flex-wrap gap-1 mt-1.5">
-              <span v-if="purchase.car_mileage != null" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ fmt(purchase.car_mileage) }} km</span>
-              <span v-if="purchase.car_fuel_type" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ purchase.car_fuel_type }}</span>
+              <span v-if="purchase.cars?.mileage != null" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ fmt(purchase.cars?.mileage) }} km</span>
+              <span v-if="purchase.cars?.fuel_type" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ purchase.cars?.fuel_type }}</span>
             </div>
-            <p v-if="purchase.car_vin" class="font-sans text-gray-500 text-xs mt-1 font-mono" title="VIN">{{ purchase.car_vin }}</p>
+            <p v-if="purchase.cars?.vin" class="font-sans text-gray-500 text-xs mt-1 font-mono" title="VIN">VIN: {{ purchase.cars?.vin }}</p>
           </div>
 
           <!-- Deal Details -->
@@ -154,19 +154,19 @@
 
           <form @submit.prevent="submitForm" class="p-6 overflow-y-auto flex-1">
             
-            <h4 class="text-brand-gold font-serif text-sm uppercase tracking-widest mb-4">Informations du Client</h4>
+            <h4 class="text-brand-gold font-serif text-sm uppercase tracking-widest mb-4">Informations du Fournisseur</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Nom complet *</label>
-                <input v-model="form.client_name" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.supplier_name" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Téléphone</label>
-                <input v-model="form.client_phone" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.supplier_phone" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-gray-400 text-xs mb-1.5">Email</label>
-                <input v-model="form.client_email" type="email" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.supplier_email" type="email" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
               </div>
             </div>
 
@@ -295,7 +295,7 @@
           <h3 class="font-serif text-white text-lg mb-2 text-center">Supprimer cet achat ?</h3>
           <p class="font-sans text-gray-500 text-sm mb-6 text-center">
             <span class="text-white font-medium">
-              {{ deleteTarget.car_make }} {{ deleteTarget.car_model }}
+              {{ deleteTarget.cars?.make }} {{ deleteTarget.cars?.model }}
             </span>
             sera supprimé définitivement de la liste des achats.
           </p>
@@ -348,9 +348,9 @@ const getTodayDateString = () => {
 }
 
 const defaultForm = {
-  client_name: '',
-  client_phone: '',
-  client_email: '',
+  supplier_name: '',
+  supplier_phone: '',
+  supplier_email: '',
   car_vin: '',
   car_make: '',
   car_model: '',
@@ -372,7 +372,7 @@ const filteredPurchases = computed(() =>
   allPurchases.value.filter(p => {
     const q = search.value.toLowerCase()
     return !q || 
-      `${p.client_name} ${p.car_make} ${p.car_model}`.toLowerCase().includes(q)
+      `${p.supplier_name} ${p.cars?.make} ${p.cars?.model}`.toLowerCase().includes(q)
   })
 )
 
@@ -384,7 +384,10 @@ async function fetchPurchases() {
   loading.value = true
   const { data, error } = await supabase
     .from('purchases')
-    .select('*')
+    .select(`
+      *,
+      cars (*)
+    `)
     .order('purchase_date', { ascending: false })
     .order('created_at', { ascending: false })
   
@@ -409,33 +412,47 @@ async function submitForm() {
   submitError.value = null
   
   try {
-    const { data, error } = await supabase
+    // 1. Insert into Cars with status 'preparation'
+    const { data: carData, error: carError } = await supabase
+      .from('cars')
+      .insert({
+        vin: form.value.car_vin || null,
+        make: form.value.car_make,
+        model: form.value.car_model,
+        year: form.value.car_year,
+        mileage: form.value.car_mileage ?? null,
+        color: form.value.car_color || null,
+        fuel_type: form.value.car_fuel_type || null,
+        transmission: form.value.car_transmission || null,
+        body_type: form.value.car_body_type || null,
+        condition: form.value.car_condition || 'used',
+        status: 'preparation',
+      })
+      .select('id')
+      .single()
+
+    if (carError) throw carError
+
+    // 2. Insert into Purchases
+    const { data: purchaseData, error: purchaseError } = await supabase
       .from('purchases')
       .insert({
-        client_name: form.value.client_name,
-        client_phone: form.value.client_phone || null,
-        client_email: form.value.client_email || null,
-        car_vin: form.value.car_vin || null,
-        car_make: form.value.car_make,
-        car_model: form.value.car_model,
-        car_year: form.value.car_year,
-        car_mileage: form.value.car_mileage ?? null,
-        car_color: form.value.car_color || null,
-        car_fuel_type: form.value.car_fuel_type || null,
-        car_transmission: form.value.car_transmission || null,
-        car_body_type: form.value.car_body_type || null,
-        car_condition: form.value.car_condition || 'used',
+        car_id: carData.id,
+        supplier_name: form.value.supplier_name,
+        supplier_phone: form.value.supplier_phone || null,
+        supplier_email: form.value.supplier_email || null,
         purchase_price: form.value.purchase_price,
         purchase_date: form.value.purchase_date,
         notes: form.value.notes || null
       })
-      .select()
+      .select(`*, cars(*)`)
+      .single()
 
-    if (error) throw error
+    if (purchaseError) throw purchaseError
 
     // Add to list and close
-    if (data && data.length > 0) {
-      allPurchases.value.unshift(data[0])
+    if (purchaseData) {
+      allPurchases.value.unshift(purchaseData)
     }
     closeForm()
   } catch (err) {

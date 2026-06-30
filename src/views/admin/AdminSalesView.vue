@@ -85,21 +85,19 @@
           <!-- Client Details -->
           <div>
             <p class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1">Client</p>
-            <p class="font-sans text-white font-medium text-sm">{{ sale.client_name }}</p>
-            <p v-if="sale.client_phone" class="font-sans text-gray-500 text-xs mt-0.5">{{ sale.client_phone }}</p>
-            <p v-if="sale.client_email" class="font-sans text-gray-500 text-xs mt-0.5">{{ sale.client_email }}</p>
+            <p class="font-sans text-white font-medium text-sm">{{ sale.buyer_name || 'Non spécifié' }}</p>
+            <p v-if="sale.notes" class="font-sans text-gray-500 text-xs mt-0.5 italic">{{ sale.notes }}</p>
           </div>
           
           <!-- Car Details -->
           <div>
             <p class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1">Véhicule</p>
-            <p class="font-sans text-white font-medium text-sm">{{ sale.car_make }} {{ sale.car_model }}</p>
-            <p class="font-sans text-gray-500 text-xs mt-0.5">Année: {{ sale.car_year }}</p>
+            <p class="font-sans text-white font-medium text-sm">{{ sale.cars?.make }} {{ sale.cars?.model }}</p>
+            <p class="font-sans text-gray-500 text-xs mt-0.5">Année: {{ sale.cars?.year }}</p>
             <div class="flex flex-wrap gap-1 mt-1.5">
-              <span v-if="sale.car_mileage != null" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ fmt(sale.car_mileage) }} km</span>
-              <span v-if="sale.car_fuel_type" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ sale.car_fuel_type }}</span>
+              <span v-if="sale.cars?.mileage != null" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ fmt(sale.cars.mileage) }} km</span>
+              <span v-if="sale.cars?.fuel_type" class="font-sans text-xs bg-brand-input px-1.5 py-0.5 rounded text-gray-400 border border-brand-border">{{ sale.cars.fuel_type }}</span>
             </div>
-            <p v-if="sale.car_vin" class="font-sans text-gray-500 text-xs mt-1 font-mono" title="VIN">{{ sale.car_vin }}</p>
           </div>
 
           <!-- Deal Details -->
@@ -295,7 +293,7 @@
           <h3 class="font-serif text-white text-lg mb-2 text-center">Supprimer cette vente ?</h3>
           <p class="font-sans text-gray-500 text-sm mb-6 text-center">
             <span class="text-white font-medium">
-              {{ deleteTarget.car_make }} {{ deleteTarget.car_model }}
+              {{ deleteTarget.cars?.make }} {{ deleteTarget.cars?.model }}
             </span>
             sera supprimée définitivement de la liste des ventes.
           </p>
@@ -372,7 +370,7 @@ const filteredSales = computed(() =>
   allSales.value.filter(s => {
     const q = search.value.toLowerCase()
     return !q || 
-      `${s.client_name} ${s.car_make} ${s.car_model}`.toLowerCase().includes(q)
+      `${s.buyer_name || ''} ${s.cars?.make || ''} ${s.cars?.model || ''}`.toLowerCase().includes(q)
   })
 )
 
@@ -384,7 +382,24 @@ async function fetchSales() {
   loading.value = true
   const { data, error } = await supabase
     .from('sales')
-    .select('*')
+    .select(`
+      id,
+      sale_price,
+      sale_date,
+      buyer_name,
+      notes,
+      created_at,
+      car_id,
+      cars (
+        id,
+        make,
+        model,
+        year,
+        images,
+        fuel_type,
+        mileage
+      )
+    `)
     .order('sale_date', { ascending: false })
     .order('created_at', { ascending: false })
   
