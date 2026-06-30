@@ -132,17 +132,59 @@
 
         <!-- Status + actions -->
         <div class="flex items-center gap-2 flex-shrink-0 flex-wrap">
+
           <!-- Status badge -->
           <span
             class="font-sans text-xs px-2.5 py-1 rounded-full border"
             :class="{
               'bg-green-900/30  text-green-400  border-green-800/50':  car.status === 'available',
-              'bg-red-900/30    text-red-400    border-red-800/50':     car.status === 'sold',
-              'bg-yellow-900/30 text-yellow-400 border-yellow-800/50':  car.status === 'reserved',
+              'bg-red-900/30    text-red-400    border-red-800/50':    car.status === 'sold',
+              'bg-yellow-900/30 text-yellow-400 border-yellow-800/50': car.status === 'reserved',
+              'bg-blue-900/30   text-blue-400   border-blue-800/50':   car.status === 'preparation',
             }"
           >
-            {{ statusLabel(car.status) }}
+            {{ { available: 'Disponible', sold: 'Vendu', reserved: 'Réservé', preparation: 'En préparation' }[car.status] || car.status }}
           </span>
+
+          <!-- PUBLIER button — only on preparation cars -->
+          <button
+            v-if="car.status === 'preparation'"
+            @click="publishCar(car)"
+            class="font-sans text-xs px-3 py-1.5 rounded-lg border transition-colors bg-blue-900/20 border-blue-700/50 text-blue-400 hover:bg-blue-900/60"
+          >
+            Mettre en vente
+          </button>
+
+          <!-- VENDRE button — only on available or reserved cars -->
+          <button
+            v-if="car.status === 'available' || car.status === 'reserved'"
+            @click="openSaleModal(car)"
+            class="inline-flex items-center gap-1 font-sans text-xs px-3 py-1.5 rounded-lg border transition-colors"
+            :class="car.status === 'reserved'
+              ? 'bg-brand-red/20 border-brand-red/60 text-brand-red hover:bg-brand-red hover:text-white'
+              : 'bg-green-900/20 border-green-700/50 text-green-400 hover:bg-green-900/60'"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+            Vendre
+          </button>
+
+          <!-- RÉSERVER / ANNULER RÉSERVATION button — only on available or reserved -->
+          <button
+            v-if="car.status === 'available' || car.status === 'reserved'"
+            @click="toggleReserve(car)"
+            :disabled="togglingReserve === car.id"
+            class="font-sans text-xs px-3 py-1.5 rounded-lg border transition-colors disabled:opacity-40"
+            :class="car.status === 'reserved'
+              ? 'bg-yellow-900/20 border-yellow-700/50 text-yellow-400 hover:bg-yellow-900/60'
+              : 'bg-brand-input border-brand-border text-gray-500 hover:text-white hover:border-gray-500'"
+          >
+            {{ car.status === 'reserved' ? 'Annuler résa' : 'Réserver' }}
+          </button>
 
           <!-- Featured toggle -->
           <button
@@ -200,6 +242,13 @@
       {{ filteredCars.length }} véhicule(s) affiché(s)
     </p>
 
+    <!-- SALE MODAL -->
+    <SaleModal
+      v-model="showSaleModal"
+      :car="saleTargetCar"
+      @sale-recorded="onSaleRecorded"
+    />
+
     <!-- DELETE MODAL -->
     <Teleport to="body">
       <div
@@ -249,6 +298,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import AdminLayout from '../../components/admin/AdminLayout.vue'
+import SaleModal from '../../components/admin/SaleModal.vue'
 import { supabase } from '../../lib/supabase.js'
 
 const CLOUD = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
@@ -260,11 +310,19 @@ const search       = ref('')
 const statusFilter = ref('')
 const deleteTarget = ref(null)
 
+// Sale modal state
+const showSaleModal   = ref(false)
+const saleTargetCar   = ref(null)   // the car being sold
+
+// Reserve / unreserve in-progress tracking
+const togglingReserve = ref(null)   // car id currently being toggled
+
 const statusFilters = [
-  { label: 'Tous',        value: ''           },
-  { label: 'Disponible',  value: 'available'  },
-  { label: 'Vendu',       value: 'sold'       },
-  { label: 'Réservé',     value: 'reserved'   },
+  { label: 'Tous',           value: ''           },
+  { label: 'En préparation', value: 'preparation'},
+  { label: 'Disponible',     value: 'available'  },
+  { label: 'Réservé',        value: 'reserved'   },
+  { label: 'Vendu',          value: 'sold'       },
 ]
 
 const filteredCars = computed(() =>
@@ -299,8 +357,44 @@ async function executeDelete() {
   deleting.value = false
 }
 
+// Open the sale modal for a specific car
+function openSaleModal(car) {
+  saleTargetCar.value = car
+  showSaleModal.value = true
+}
+
+// Called when SaleModal emits 'sale-recorded'
+// Removes the sold car from the local list immediately (no refetch needed)
+function onSaleRecorded(carId) {
+  allCars.value = allCars.value.filter(c => c.id !== carId)
+}
+
+// Toggle a car between available ↔ reserved
+async function toggleReserve(car) {
+  togglingReserve.value = car.id
+  const newStatus = car.status === 'reserved' ? 'available' : 'reserved'
+  const { error } = await supabase
+    .from('cars')
+    .update({ status: newStatus, updated_at: new Date().toISOString() })
+    .eq('id', car.id)
+  if (!error) {
+    car.status = newStatus
+  }
+  togglingReserve.value = null
+}
+
+async function publishCar(car) {
+  const { error } = await supabase
+    .from('cars')
+    .update({ status: 'available', updated_at: new Date().toISOString() })
+    .eq('id', car.id)
+  if (!error) {
+    car.status = 'available'
+  }
+}
+
 function statusLabel(s) {
-  return { available: 'Disponible', sold: 'Vendu', reserved: 'Réservé' }[s] || s
+  return { available: 'Disponible', sold: 'Vendu', reserved: 'Réservé', preparation: 'En préparation' }[s] || s
 }
 function fmt(n) {
   return new Intl.NumberFormat('fr-DZ').format(n)

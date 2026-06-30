@@ -253,6 +253,20 @@ watch(files, () => {
   emit('update:modelValue', publicIds)
 }, { deep: true })
 
+// ─── Load existing images from parent (Edit mode) ───────────────────────────
+watch(() => props.modelValue, (newVal) => {
+  if (files.value.length === 0 && newVal && newVal.length > 0) {
+    files.value = newVal.map(publicId => ({
+      id: nextId(),
+      file: null,
+      preview: `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto,w_200,h_200,c_fill/${publicId}`,
+      status: 'done',
+      progress: 100,
+      publicId: publicId
+    }))
+  }
+}, { immediate: true, deep: true })
+
 // ─── Photo tips list ─────────────────────────────────────────────────────────
 const photoTips = [
   'Face avant', 'Face arrière', 'Profil gauche',

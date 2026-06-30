@@ -134,12 +134,12 @@
         </div>
 
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <CarCard v-for="car in sortedCars" :key="car.id" :car="car" />
+          <CarCard v-for="car in displayedCars" :key="car.id" :car="car" />
         </div>
 
         <!-- Load More -->
-        <div v-if="!loading && filteredCars.length > 0" class="mt-12 text-center">
-          <button class="border border-brand-gold text-brand-gold font-sans font-medium text-sm px-8 py-3 hover:bg-brand-gold hover:text-black transition-colors rounded">
+        <div v-if="!loading && hasMore" class="mt-12 text-center">
+          <button @click="loadMore" class="border border-brand-gold text-brand-gold font-sans font-medium text-sm px-8 py-3 hover:bg-brand-gold hover:text-black transition-colors rounded">
             {{ t('inventory.load_more') }}
           </button>
         </div>
@@ -168,6 +168,7 @@ const { t } = useI18n()
 const allCars = ref([])
 const loading = ref(true)
 const sortBy = ref('recent')
+const displayLimit = ref(6)
 
 const filters = ref({ 
   make: '', 
@@ -219,9 +220,26 @@ const sortedCars = computed(() => {
   return cars
 })
 
+const displayedCars = computed(() => {
+  return sortedCars.value.slice(0, displayLimit.value)
+})
+
+const hasMore = computed(() => {
+  return displayLimit.value < sortedCars.value.length
+})
+
+function loadMore() {
+  displayLimit.value += 6
+}
+
+watch(sortedCars, () => {
+  displayLimit.value = 6
+})
+
 function resetFilters() {
   filters.value = { make: '', model: '', fuelType: '', yearMin: null, yearMax: null, bodyType: '', priceMin: null, priceMax: null, transmission: '' }
   sortBy.value = 'recent'
+  displayLimit.value = 6
 }
 
 onMounted(async () => {

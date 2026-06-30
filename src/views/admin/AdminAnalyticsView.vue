@@ -5,9 +5,23 @@
     </template>
 
     <!-- Header -->
-    <div class="mb-6">
-      <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">STATISTIQUES</p>
-      <h1 class="font-serif text-white text-2xl">Analytiques & ventes</h1>
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+      <div>
+        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">STATISTIQUES</p>
+        <h1 class="font-serif text-white text-2xl">Analytiques & ventes</h1>
+      </div>
+      <button
+        @click="showSaleModal = true"
+        class="inline-flex items-center gap-2 bg-brand-red text-white font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-800 transition-colors flex-shrink-0"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Enregistrer une vente
+      </button>
     </div>
 
     <!-- KPIs -->
@@ -106,15 +120,19 @@
 
         <div
           v-for="sale in recentSales" :key="sale.id"
-          class="flex items-center justify-between py-3 border-b border-brand-border last:border-0 gap-3"
+          class="flex items-start justify-between py-3 border-b border-brand-border last:border-0 gap-3"
         >
           <div class="min-w-0">
             <p class="font-sans text-white text-sm truncate">
               {{ sale.cars?.make }} {{ sale.cars?.model }} {{ sale.cars?.year }}
             </p>
+            <p v-if="sale.buyer_name" class="font-sans text-gray-500 text-xs mt-0.5">
+              {{ sale.buyer_name }}
+            </p>
             <p class="font-sans text-gray-600 text-xs mt-0.5">{{ fmtDate(sale.sale_date) }}</p>
+            <p v-if="sale.notes" class="font-sans text-gray-600 text-xs italic">{{ sale.notes }}</p>
           </div>
-          <span class="font-sans text-brand-gold text-sm font-semibold flex-shrink-0">
+          <span class="font-sans text-brand-gold text-sm font-semibold flex-shrink-0 whitespace-nowrap">
             {{ fmtRevenue(sale.sale_price) }}
           </span>
         </div>
@@ -122,21 +140,32 @@
 
     </div>
 
+    <!-- SALE MODAL (with dropdown — no pre-filled car) -->
+    <SaleModal
+      v-model="showSaleModal"
+      :available-cars="availableCars"
+      @sale-recorded="onSaleRecorded"
+    />
+
   </AdminLayout>
 </template>
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import AdminLayout from '../../components/admin/AdminLayout.vue'
+import SaleModal from '../../components/admin/SaleModal.vue'
 import { supabase } from '../../lib/supabase.js'
 
-const allSales    = ref([])
-const recentSales = ref([])
-const topMakes    = ref([])
-const fullYearData = ref([])
-const acceptRate  = ref(0)
-const loading     = ref(true)
-const currentYear = new Date().getFullYear()
+const allSales      = ref([])
+const recentSales   = ref([])
+const topMakes      = ref([])
+const fullYearData  = ref([])
+const acceptRate    = ref(0)
+const loading       = ref(true)
+const currentYear   = new Date().getFullYear()
+
+const showSaleModal = ref(false)
+const availableCars = ref([])
 
 const totalRevenue = computed(() =>
   allSales.value.reduce((s, r) => s + (r.sale_price || 0), 0)
@@ -146,22 +175,54 @@ const avgPrice = computed(() =>
 )
 
 onMounted(async () => {
-  const [salesRes, propsRes] = await Promise.all([
-    supabase
-      .from('sales')
-      .select('id, sale_price, sale_date, cars(make, model, year)')
-      .order('sale_date', { ascending: false }),
-    supabase.from('proposals').select('id, status'),
-  ])
+  await Promise.all([fetchSalesData(), fetchProposalsData()])
+  
+  // Fetch cars for sale modal dropdown
+  const { data: carsForSale } = await supabase
+    .from('cars')
+    .select('id, make, model, year, price, status')
+    .in('status', ['available', 'reserved'])
+    .order('make')
+  availableCars.value = carsForSale || []
+  
+  loading.value = false
+})
 
-  allSales.value    = salesRes.data || []
+async function onSaleRecorded() {
+  // Refresh all analytics data after a sale is recorded
+  allSales.value = []
+  loading.value  = true
+  await Promise.all([fetchSalesData(), fetchProposalsData()])
+  // Refresh available cars dropdown
+  const { data } = await supabase
+    .from('cars')
+    .select('id, make, model, year, price, status')
+    .in('status', ['available', 'reserved'])
+    .order('make')
+  availableCars.value = data || []
+  loading.value = false
+}
+
+// Refactor existing fetch into named functions for reuse:
+async function fetchSalesData() {
+  const { data } = await supabase
+    .from('sales')
+    .select('id, sale_price, sale_date, buyer_name, notes, cars(make, model, year)')
+    .order('sale_date', { ascending: false })
+  allSales.value    = data || []
   recentSales.value = allSales.value.slice(0, 8)
+  computeTopMakes()
+  computeYearChart()
+}
 
-  // Accept rate
-  const props    = propsRes.data || []
+async function fetchProposalsData() {
+  const { data } = await supabase.from('proposals').select('id, status')
+  const props    = data || []
   const accepted = props.filter(p => p.status === 'accepted').length
   acceptRate.value = props.length ? Math.round((accepted / props.length) * 100) : 0
+}
 
+function computeTopMakes() {
   // Top makes
   const makeCount = {}
   allSales.value.forEach(s => {
@@ -172,7 +233,9 @@ onMounted(async () => {
     .map(([make, count]) => ({ make, count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 6)
+}
 
+function computeYearChart() {
   // Full year chart
   const months = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc']
   const counts = {}
@@ -188,9 +251,7 @@ onMounted(async () => {
     count: counts[i] || 0,
     isCurrent: i === curMonth,
   }))
-
-  loading.value = false
-})
+}
 
 function barH(count) {
   const max = Math.max(...fullYearData.value.map(m => m.count), 1)
