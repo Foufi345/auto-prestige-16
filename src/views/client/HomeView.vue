@@ -124,8 +124,25 @@ const fetchFeaturedCars = async () => {
   }
 }
 
-onMounted(() => {
+const fetchAvailableCarsCount = async () => {
+  try {
+    const { count, error } = await supabase
+      .from('cars')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'available')
+      
+    if (!error && count !== null) {
+      stats[0].target = count
+      stats[0].suffix = '+' 
+    }
+  } catch (error) {
+    console.error('Error fetching car count:', error)
+  }
+}
+
+onMounted(async () => {
   fetchFeaturedCars()
+  await fetchAvailableCarsCount()
 
   observer = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting) {
