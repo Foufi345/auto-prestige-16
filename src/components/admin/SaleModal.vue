@@ -13,7 +13,7 @@
         <div class="relative w-full max-w-md bg-brand-gray border border-brand-border rounded-2xl shadow-2xl overflow-hidden">
 
           <!-- Red top accent line -->
-          <div class="h-1 w-full bg-brand-red" />
+          <div class="h-1 w-full bg-brand-silver" />
 
           <!-- Header -->
           <div class="px-6 pt-5 pb-4 border-b border-brand-border flex items-start justify-between gap-4">
@@ -52,7 +52,7 @@
               <select
                 v-model="selectedCarId"
                 class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
-                :class="{ 'border-red-600': errors.car }"
+                :class="{ 'border-amber-600': errors.car }"
               >
                 <option value="">Choisir un véhicule disponible...</option>
                 <optgroup label="Disponibles">
@@ -75,7 +75,7 @@
                   </option>
                 </optgroup>
               </select>
-              <p v-if="errors.car" class="font-sans text-red-400 text-xs mt-1">{{ errors.car }}</p>
+              <p v-if="errors.car" class="font-sans text-gray-400 text-xs mt-1">{{ errors.car }}</p>
             </div>
 
             <!-- Sale price -->
@@ -89,14 +89,14 @@
                 min="0"
                 placeholder="Ex: 367000000"
                 class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
-                :class="{ 'border-red-600': errors.salePrice }"
+                :class="{ 'border-amber-600': errors.salePrice }"
               />
-              <p v-if="errors.salePrice" class="font-sans text-red-400 text-xs mt-1">{{ errors.salePrice }}</p>
+              <p v-if="errors.salePrice" class="font-sans text-gray-400 text-xs mt-1">{{ errors.salePrice }}</p>
               <!-- Margin hint if car has a stock price -->
               <p
                 v-if="targetCar?.price && form.salePrice && form.salePrice !== targetCar.price"
                 class="font-sans text-xs mt-1.5"
-                :class="form.salePrice >= targetCar.price ? 'text-green-500' : 'text-red-400'"
+                :class="form.salePrice >= targetCar.price ? 'text-green-500' : 'text-gray-400'"
               >
                 {{
                   form.salePrice >= targetCar.price
@@ -115,9 +115,9 @@
                 v-model="form.saleDate"
                 type="date"
                 class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
-                :class="{ 'border-red-600': errors.saleDate }"
+                :class="{ 'border-amber-600': errors.saleDate }"
               />
-              <p v-if="errors.saleDate" class="font-sans text-red-400 text-xs mt-1">{{ errors.saleDate }}</p>
+              <p v-if="errors.saleDate" class="font-sans text-gray-400 text-xs mt-1">{{ errors.saleDate }}</p>
             </div>
 
             <!-- Buyer name (optional) -->
@@ -149,7 +149,7 @@
             <!-- Error banner -->
             <div
               v-if="submitError"
-              class="bg-red-900/30 border border-red-800/60 text-red-300 font-sans text-sm px-4 py-3 rounded-lg flex items-center gap-2"
+              class="bg-amber-900/30 border border-amber-800/60 text-amber-300 font-sans text-sm px-4 py-3 rounded-lg flex items-center gap-2"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2"
@@ -175,7 +175,7 @@
             <button
               @click="confirmSale"
               :disabled="submitting"
-              class="flex-1 bg-brand-red text-white font-sans text-sm py-3 rounded-lg hover:bg-red-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              class="flex-1 bg-brand-silver text-brand-black font-sans text-sm py-3 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               <svg v-if="submitting" class="animate-spin w-4 h-4"
                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

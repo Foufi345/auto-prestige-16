@@ -5,7 +5,7 @@
 
         <!-- Col 1: Brand -->
         <div class="text-center md:ltr:text-left md:rtl:text-right">
-          <img src="/logo-ouest-plus-13.svg" alt="Auto Ouest Plus 13 Logo" class="h-10 w-auto object-contain mb-4 mx-auto md:mx-0">
+          <img src="/auto-prestige-logo.svg" alt="Auto Prestige Logo" class="h-10 w-auto object-contain mb-4 mx-auto md:mx-0">
           <p class="font-sans text-gray-500 text-sm leading-relaxed whitespace-pre-line">
             {{ t('footer.tagline') }}
           </p>
@@ -39,15 +39,15 @@
             WhatsApp
           </a>
           <div class="flex items-center justify-center md:justify-start gap-4 mt-4">
-            <a href="https://instagram.com/autoouestplus13" target="_blank" class="text-gray-500 hover:text-brand-gold transition-colors">
+            <a href="https://instagram.com/vipcar213" target="_blank" class="text-gray-500 hover:text-brand-gold transition-colors">
               <span class="sr-only">Instagram</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
             </a>
-            <a href="https://facebook.com/autoouestplus13" target="_blank" class="text-gray-500 hover:text-brand-gold transition-colors">
+            <a href="https://facebook.com/vipcar213" target="_blank" class="text-gray-500 hover:text-brand-gold transition-colors">
               <span class="sr-only">Facebook</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
             </a>
-            <a href="https://tiktok.com/@autoouestplus13" target="_blank" class="text-gray-500 hover:text-brand-gold transition-colors">
+            <a href="https://tiktok.com/@vipcar213" target="_blank" class="text-gray-500 hover:text-brand-gold transition-colors">
               <span class="sr-only">TikTok</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.22-1.15 4.34-2.88 5.75-1.74 1.4-4.14 1.95-6.27 1.44-2.13-.48-3.95-1.93-4.88-3.91-.94-2-1.02-4.41-.21-6.49.8-2.07 2.53-3.71 4.64-4.38 1.17-.37 2.42-.45 3.63-.23v4.06c-1.39-.24-2.87.05-3.97.98-1.09.91-1.62 2.43-1.32 3.84.3 1.42 1.5 2.59 2.9 2.93 1.4.34 2.93-.08 3.89-1.12.96-1.03 1.34-2.5 1.25-3.92V.02z"/></svg>
             </a>

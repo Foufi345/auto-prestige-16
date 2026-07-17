@@ -33,7 +33,7 @@
         ✅ Accepter
       </button>
       <button v-if="proposal.status === 'pending'" @click="reject"
-        class="bg-red-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-800 transition">
+        class="bg-amber-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-400 transition">
         ❌ Refuser
       </button>
       <!-- WhatsApp direct button -->
@@ -73,7 +73,7 @@ const accept = () => updateProposal('accepted')
 const reject = () => updateProposal('rejected')
 
 const statusLabel = computed(() => ({ pending: 'En attente', accepted: 'Acceptée', rejected: 'Refusée' }[props.proposal.status]))
-const statusBadge = computed(() => ({ pending: 'bg-yellow-900/50 text-yellow-400', accepted: 'bg-green-900/50 text-green-400', rejected: 'bg-red-900/50 text-red-400' }[props.proposal.status]))
-const statusClass = computed(() => ({ accepted: 'border-green-800/40', rejected: 'border-red-900/40', pending: '' }[props.proposal.status]))
+const statusBadge = computed(() => ({ pending: 'bg-yellow-900/50 text-yellow-400', accepted: 'bg-green-900/50 text-green-400', rejected: 'bg-amber-900/50 text-gray-400' }[props.proposal.status]))
+const statusClass = computed(() => ({ accepted: 'border-green-800/40', rejected: 'border-amber-900/40', pending: '' }[props.proposal.status]))
 const formatDate = (d) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
 </script>

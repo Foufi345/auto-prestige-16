@@ -8,7 +8,7 @@
 
     <!-- Loading state (edit mode only) -->
     <div v-if="fetching" class="flex items-center justify-center py-32">
-      <svg class="animate-spin w-8 h-8 text-brand-red"
+      <svg class="animate-spin w-8 h-8 text-brand-silver"
         xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10"
           stroke="currentColor" stroke-width="4"/>
@@ -43,7 +43,7 @@
           <button
             @click="saveCar"
             :disabled="saving"
-            class="inline-flex items-center gap-2 bg-brand-red text-white font-sans text-sm px-6 py-2.5 rounded-lg hover:bg-red-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            class="inline-flex items-center gap-2 bg-brand-silver text-brand-black font-sans text-sm px-6 py-2.5 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg v-if="saving" class="animate-spin w-4 h-4"
               xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@
       <!-- Validation error banner -->
       <div
         v-if="validationError"
-        class="bg-red-900/30 border border-red-800/60 text-red-300 font-sans text-sm px-4 py-3 rounded-lg mb-6 flex items-center gap-2"
+        class="bg-amber-900/30 border border-amber-800/60 text-amber-300 font-sans text-sm px-4 py-3 rounded-lg mb-6 flex items-center gap-2"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2"
@@ -125,9 +125,9 @@
                   type="text"
                   placeholder="Ex: Audi, Kia, Mercedes"
                   class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
-                  :class="{ 'border-red-600': errors.make }"
+                  :class="{ 'border-amber-600': errors.make }"
                 />
-                <p v-if="errors.make" class="font-sans text-red-400 text-xs mt-1">{{ errors.make }}</p>
+                <p v-if="errors.make" class="font-sans text-gray-400 text-xs mt-1">{{ errors.make }}</p>
               </div>
 
               <div>
@@ -139,9 +139,9 @@
                   type="text"
                   placeholder="Ex: RS6, Sportage, GLE"
                   class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
-                  :class="{ 'border-red-600': errors.model }"
+                  :class="{ 'border-amber-600': errors.model }"
                 />
-                <p v-if="errors.model" class="font-sans text-red-400 text-xs mt-1">{{ errors.model }}</p>
+                <p v-if="errors.model" class="font-sans text-gray-400 text-xs mt-1">{{ errors.model }}</p>
               </div>
 
               <div>
@@ -155,9 +155,9 @@
                   :max="new Date().getFullYear() + 1"
                   placeholder="Ex: 2023"
                   class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
-                  :class="{ 'border-red-600': errors.year }"
+                  :class="{ 'border-amber-600': errors.year }"
                 />
-                <p v-if="errors.year" class="font-sans text-red-400 text-xs mt-1">{{ errors.year }}</p>
+                <p v-if="errors.year" class="font-sans text-gray-400 text-xs mt-1">{{ errors.year }}</p>
               </div>
 
               <div>
@@ -285,7 +285,7 @@
                 type="button"
                 @click="form.featured = !form.featured"
                 class="relative w-11 h-6 rounded-full transition-colors duration-200 focus:outline-none flex-shrink-0"
-                :class="form.featured ? 'bg-brand-red' : 'bg-brand-border'"
+                :class="form.featured ? 'bg-brand-silver' : 'bg-brand-border'"
               >
                 <span
                   class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200"
@@ -327,7 +327,7 @@
                 NOTES PRIVÉES — ADMIN UNIQUEMENT
               </p>
             </div>
-            <p class="font-sans text-red-400 text-xs mb-4">
+            <p class="font-sans text-gray-400 text-xs mb-4">
               ⚠️ Ces notes ne sont JAMAIS affichées aux clients.
             </p>
             <textarea
@@ -353,15 +353,15 @@
           <!-- DANGER ZONE (edit mode only) -->
           <div
             v-if="isEditMode"
-            class="bg-red-900/10 border border-red-900/40 rounded-xl p-6"
+            class="bg-amber-900/10 border border-amber-900/40 rounded-xl p-6"
           >
-            <p class="font-sans text-red-400 text-xs uppercase tracking-widest mb-2">ZONE DANGEREUSE</p>
+            <p class="font-sans text-gray-400 text-xs uppercase tracking-widest mb-2">ZONE DANGEREUSE</p>
             <p class="font-sans text-gray-500 text-sm mb-4">
               La suppression est irréversible. Toutes les données de ce véhicule seront effacées définitivement.
             </p>
             <button
               @click="showDeleteModal = true"
-              class="inline-flex items-center gap-2 border border-red-800 text-red-400 font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-900/30 transition-colors"
+              class="inline-flex items-center gap-2 border border-amber-800 text-gray-400 font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-amber-900/30 transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2"
@@ -409,7 +409,7 @@
               <div
                 class="absolute top-2 right-2 font-sans text-xs px-2 py-0.5 rounded"
                 :class="form.condition === 'new'
-                  ? 'bg-brand-red text-white'
+                  ? 'bg-brand-silver text-brand-black'
                   : 'bg-brand-gray text-gray-400 border border-brand-border'"
               >
                 {{ form.condition === 'new' ? 'NEUF' : 'OCCASION' }}
@@ -423,7 +423,7 @@
               <p class="font-serif text-white text-base font-semibold">
                 {{ form.model || 'Modèle' }} {{ form.year || '' }}
               </p>
-              <p class="font-sans text-brand-red font-bold text-sm mt-1">
+              <p class="font-sans text-brand-silver font-bold text-sm mt-1">
                 {{ form.price ? fmtPrice(form.price) + ' DZD' : 'Prix non défini' }}
               </p>
               <p v-if="form.vin" class="font-sans text-gray-500 text-xs mt-1 font-mono">
@@ -459,7 +459,7 @@
                 class="w-2 h-2 rounded-full flex-shrink-0"
                 :class="{
                   'bg-green-400':  form.status === 'available',
-                  'bg-red-400':    form.status === 'sold',
+                  'bg-amber-400':    form.status === 'sold',
                   'bg-yellow-400': form.status === 'reserved',
                 }"
               />
@@ -496,9 +496,9 @@
         @click.self="showDeleteModal = false"
       >
         <div class="bg-brand-gray border border-brand-border rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-          <div class="w-12 h-12 rounded-full bg-red-900/30 border border-red-800/50 flex items-center justify-center mb-4 mx-auto">
+          <div class="w-12 h-12 rounded-full bg-amber-900/30 border border-amber-800/50 flex items-center justify-center mb-4 mx-auto">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-              fill="none" stroke="#C0162A" stroke-width="2"
+              fill="none" stroke="#C8A862" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"/>
               <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
@@ -519,7 +519,7 @@
             <button
               @click="deleteCar"
               :disabled="deleting"
-              class="flex-1 bg-brand-red text-white font-sans text-sm py-2.5 rounded-lg hover:bg-red-800 transition-colors disabled:opacity-50"
+              class="flex-1 bg-brand-silver text-brand-black font-sans text-sm py-2.5 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50"
             >
               {{ deleting ? 'Suppression...' : 'Supprimer' }}
             </button>

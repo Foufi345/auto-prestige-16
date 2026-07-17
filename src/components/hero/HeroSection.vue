@@ -23,7 +23,7 @@
       :class="$i18n.locale === 'ar' ? 'left-0' : 'right-0'"
       style="
         background: linear-gradient(to top,
-          rgba(192, 22, 42, 0.08) 0%,
+          rgba(200, 168, 98, 0.08) 0%,
           rgba(201, 168, 76, 0.04) 40%,
           transparent 100%
         );
@@ -73,7 +73,7 @@
       <img
         ref="carRef"
         src="/audi-rs6-hero.svg"
-        alt="Audi RS6 — Auto Ouest Plus 13"
+        alt="Audi RS6 — Auto Prestige"
         class="car-image select-none"
         draggable="false"
       />
@@ -98,7 +98,7 @@
           style="font-size: clamp(2.4rem, 6vw, 5rem);"
         >
           {{ $t('hero.heading1') }}<br/>
-          <span class="text-brand-red">{{ $t('hero.heading2') }}</span><br/>
+          <span class="text-brand-silver">{{ $t('hero.heading2') }}</span><br/>
           {{ $t('hero.heading3') }}
         </h1>
 
@@ -112,15 +112,17 @@
 
         <!-- Buttons -->
         <div ref="btnsRef" class="flex flex-col sm:flex-row gap-4 opacity-0">
+          <!-- Primary: silver fill → gold shimmer on hover -->
           <RouterLink
             to="/inventaire"
-            class="bg-brand-red text-white font-sans font-medium text-sm md:text-base px-8 py-4 hover:bg-red-800 transition-colors duration-300 text-center"
+            class="hero-btn hero-btn--primary font-sans font-medium text-sm md:text-base px-8 py-4 text-center"
           >
             {{ $t('hero.view_cars') }}
           </RouterLink>
+          <!-- Secondary: gold outline → fills gold on hover -->
           <RouterLink
             to="/vendre"
-            class="border border-brand-gold text-brand-gold font-sans font-medium text-sm md:text-base px-8 py-4 hover:bg-brand-gold hover:text-black transition-all duration-300 text-center"
+            class="hero-btn hero-btn--outline font-sans font-medium text-sm md:text-base px-8 py-4 text-center"
           >
             {{ $t('hero.sell_car') }}
           </RouterLink>
@@ -425,6 +427,90 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* ─── HERO BUTTONS ───────────────────────────────────────────────────────── */
+
+/* Shared base */
+.hero-btn {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  /* Lift + scale on hover */
+  transition:
+    transform        0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow       0.35s ease,
+    color            0.30s ease,
+    background-color 0.30s ease,
+    border-color     0.30s ease;
+  will-change: transform, box-shadow;
+}
+
+/* Shimmer pseudo-element — shared by both buttons */
+.hero-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* angled shimmer stripe */
+  background: linear-gradient(
+    110deg,
+    transparent       25%,
+    rgba(255,255,255,0.22) 50%,
+    transparent       75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-btn:hover::before {
+  transform: translateX(120%);
+}
+
+/* Text sits above the shimmer layer */
+.hero-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Lift on hover */
+.hero-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+.hero-btn:active {
+  transform: translateY(0px) scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* ── PRIMARY button (silver fill) ───────────────── */
+.hero-btn--primary {
+  background-color: #E2E8F0; /* brand-silver */
+  color: #0A0A0A;            /* brand-black  */
+  border: none;
+}
+.hero-btn--primary:hover {
+  background-color: #CBD5E1; /* slightly deeper silver on hover */
+  color: #0A0A0A;
+  box-shadow:
+    0 8px 24px rgba(203, 213, 225, 0.35),
+    0 2px  8px rgba(203, 213, 225, 0.20);
+}
+
+/* ── OUTLINE button (gold border) ───────────────── */
+.hero-btn--outline {
+  background-color: transparent;
+  color: #C8A862;            /* brand-gold */
+  border: 1.5px solid #C8A862;
+}
+.hero-btn--outline:hover {
+  background-color: #C8A862;
+  color: #0A0A0A;
+  border-color: #C8A862;
+  box-shadow:
+    0 8px 24px rgba(200, 168, 98, 0.45),
+    0 0  0 1px rgba(200, 168, 98, 0.30);
+}
+
 /* Car wrapper — position set dynamically in JS */
 .car-wrap {
   will-change: transform, opacity;
@@ -439,7 +525,7 @@ onMounted(() => {
   object-fit: contain;
   /* Initial drop shadow — subtle depth */
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.7))
-          drop-shadow(0 0 40px rgba(192, 22, 42, 0.12))
+          drop-shadow(0 0 40px rgba(200, 168, 98, 0.12))
           brightness(1.02);
   will-change: filter, transform;
 }
@@ -481,7 +567,7 @@ section {
   .car-glow {
     background: radial-gradient(
       ellipse at 50% 60%,
-      rgba(192, 22, 42, 0.18) 0%,
+      rgba(200, 168, 98, 0.18) 0%,
       rgba(201, 168, 76, 0.10) 40%,
       transparent 70%
     );
@@ -492,7 +578,7 @@ section {
 @media (min-width: 768px) and (max-width: 1023px) {
   .car-image {
     filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.75))
-            drop-shadow(0 0 30px rgba(192, 22, 42, 0.10))
+            drop-shadow(0 0 30px rgba(200, 168, 98, 0.10))
             brightness(1.02);
   }
 }

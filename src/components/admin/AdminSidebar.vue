@@ -7,7 +7,7 @@
   >
     <div class="flex justify-between items-center mb-10">
       <div>
-        <p class="text-brand-gold font-serif text-xl">Auto Ouest</p>
+        <p class="text-brand-gold font-serif text-xl">Auto Prestige</p>
         <p class="text-gray-500 text-xs mt-1">Administration</p>
       </div>
       <button @click="$emit('close')" class="md:hidden text-gray-400 hover:text-white p-1">
@@ -27,7 +27,7 @@
       <router-link to="/admino139/analytics" class="nav-link" @click="$emit('close')">📈 Analytique</router-link>
     </nav>
 
-    <button @click="logout" class="text-gray-400 hover:text-brand-red text-sm transition mt-8 text-left">
+    <button @click="logout" class="text-gray-400 hover:text-brand-silver text-sm transition mt-8 text-left">
       🚪 Déconnexion
     </button>
   </aside>
@@ -58,6 +58,6 @@ const logout = async () => {
   @apply text-gray-400 px-4 py-2.5 rounded-lg text-sm hover:bg-white/5 hover:text-white transition;
 }
 .router-link-active {
-  @apply bg-brand-red/10 text-white border-l-2 border-brand-red;
+  @apply bg-brand-silver/10 text-white border-l-2 border-brand-silver;
 }
 </style>

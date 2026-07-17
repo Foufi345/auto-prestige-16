@@ -228,7 +228,7 @@ const emit = defineEmits(['update:modelValue'])
 const CLOUD_NAME    = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
 const UPLOAD_URL    = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`
-const FOLDER        = 'auto-ouest-plus'
+const FOLDER        = 'vip-car-213'
 
 // ─── State ──────────────────────────────────────────────────────────────────
 const fileInputRef = ref(null)
@@ -541,7 +541,7 @@ function clearAll() {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(192, 22, 42, 0.55);
+  background: rgba(200, 168, 98, 0.55);
   gap: 3px;
 }
 .error-label {
@@ -552,7 +552,7 @@ function clearAll() {
 .retry-btn {
   font-family: 'Inter', sans-serif;
   font-size: 9px;
-  background: #C0162A;
+  background: #C8A862;
   color: white;
   border: none;
   border-radius: 4px;
@@ -560,7 +560,7 @@ function clearAll() {
   cursor: pointer;
   margin-top: 2px;
 }
-.retry-btn:hover { background: #a0111f; }
+.retry-btn:hover { background: #B8962E; }
 
 /* ── "Principale" badge ────────────────────────────────────────────── */
 .badge-main {
@@ -608,8 +608,8 @@ function clearAll() {
 }
 .action-btn--move   { background: rgba(255, 255, 255, 0.18); }
 .action-btn--move:hover { background: rgba(201, 168, 76, 0.7); }
-.action-btn--remove { background: rgba(192, 22, 42, 0.75); }
-.action-btn--remove:hover { background: rgba(192, 22, 42, 1); }
+.action-btn--remove { background: rgba(200, 168, 98, 0.75); }
+.action-btn--remove:hover { background: rgba(200, 168, 98, 1); }
 
 /* ── "Add more" tile ───────────────────────────────────────────────── */
 .photo-tile--add {
@@ -654,7 +654,7 @@ function clearAll() {
 .clear-btn {
   font-family: 'Inter', sans-serif;
   font-size: 11px;
-  color: #C0162A;
+  color: #C8A862;
   background: none;
   border: none;
   cursor: pointer;

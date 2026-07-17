@@ -40,7 +40,7 @@ export function openUploadWidget(onSuccess) {
       maxFiles: 10,
       maxFileSize: 5000000,
       resourceType: 'image',
-      folder: 'auto-ouest-plus',
+      folder: 'vip-car-213',
       cropping: false,
     },
     (error, result) => {

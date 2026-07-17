@@ -35,7 +35,7 @@ onMounted(() => {
   spotLight.castShadow = true
   scene.add(spotLight)
 
-  const rimLight = new THREE.DirectionalLight(0xC0162A, 1.2)
+  const rimLight = new THREE.DirectionalLight(0xC8A862, 1.2)
   rimLight.position.set(-5, 2, -5)
   scene.add(rimLight)
 

@@ -4,7 +4,7 @@
 
     <!-- HERO -->
     <section class="relative bg-brand-black pt-32 pb-20 px-4 md:px-8 lg:px-16 overflow-hidden">
-      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand-red/5 blur-3xl pointer-events-none" />
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand-silver/5 blur-3xl pointer-events-none" />
       <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-brand-gold/5 blur-3xl pointer-events-none" />
       <div class="relative z-10 max-w-3xl ltr:text-left rtl:text-right">
         <p class="font-sans text-gray-600 text-xs mb-4">
@@ -35,7 +35,7 @@
           :key="v.title"
           class="bg-brand-gray border border-brand-border rounded-xl p-6 group hover:border-brand-gold transition-colors duration-300 ltr:text-left rtl:text-right"
         >
-          <div class="w-12 h-12 rounded-full bg-brand-red/15 border border-brand-red/30 flex items-center justify-center mb-5 group-hover:bg-brand-red/25 transition-colors">
+          <div class="w-12 h-12 rounded-full bg-brand-silver/15 border border-brand-silver/30 flex items-center justify-center mb-5 group-hover:bg-brand-silver/25 transition-colors">
             <span v-html="v.icon" />
           </div>
           <h3 class="font-serif text-white text-lg mb-2">{{ v.title }}</h3>
@@ -54,9 +54,9 @@
         <div
           v-for="s in services"
           :key="s.title"
-          class="flex items-start gap-4 bg-brand-gray border border-brand-border rounded-xl p-5 hover:border-brand-red transition-colors duration-300 ltr:text-left rtl:text-right"
+          class="flex items-start gap-4 bg-brand-gray border border-brand-border rounded-xl p-5 hover:border-brand-silver transition-colors duration-300 ltr:text-left rtl:text-right"
         >
-          <div class="w-10 h-10 rounded-lg bg-brand-red flex items-center justify-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-brand-silver flex items-center justify-center flex-shrink-0">
             <span v-html="s.icon" />
           </div>
           <div>
@@ -109,18 +109,18 @@
     </section>
 
     <!-- CTA BANNER -->
-    <section class="bg-gradient-to-r from-brand-red to-red-900 py-16 px-4 md:px-8 lg:px-16">
+    <section class="bg-gradient-to-r from-brand-silver to-gray-900 py-16 px-4 md:px-8 lg:px-16">
       <div class="max-w-3xl mx-auto text-center">
         <h2 class="font-serif text-white text-3xl md:text-4xl mb-4">
           {{ t('about.cta_title') }}
         </h2>
-        <p class="font-sans text-red-200 text-base mb-8">
+        <p class="font-sans text-amber-200 text-base mb-8">
           {{ t('about.cta_desc') }}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <RouterLink
             to="/inventaire"
-            class="bg-white text-brand-red font-sans font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-center"
+            class="bg-white text-brand-silver font-sans font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-center"
           >
             {{ t('about.cta_view_cars') }}
           </RouterLink>
@@ -158,22 +158,22 @@ const values = computed(() => [
   {
     title: t('about.value1_title'),
     description: t('about.value1_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
   },
   {
     title: t('about.value2_title'),
     description: t('about.value2_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   },
   {
     title: t('about.value3_title'),
     description: t('about.value3_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   },
   {
     title: t('about.value4_title'),
     description: t('about.value4_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
   },
 ])
 
@@ -218,7 +218,7 @@ const infos = computed(() => [
   },
   {
     label: t('about.info_insta_label'),
-    value: '@autoouestplus13',
+    value: '@vipcar213',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
   },
 ])
@@ -226,7 +226,7 @@ const infos = computed(() => [
 const stats = computed(() => [
   { value: '31+',  label: t('about.stat1_label'),  color: 'text-brand-gold' },
   { value: '598',  label: t('about.stat2_label'),  color: 'text-white'      },
-  { value: '5+',   label: t('about.stat3_label'),  color: 'text-brand-red'  },
+  { value: '5+',   label: t('about.stat3_label'),  color: 'text-brand-silver'  },
   { value: '100%', label: t('about.stat4_label'),  color: 'text-white'      },
 ])
 </script>

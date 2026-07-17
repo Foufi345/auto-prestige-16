@@ -10,7 +10,7 @@
           {{ t('inventory.breadcrumb_home') }} &rsaquo; <span class="text-brand-gold">{{ t('inventory.breadcrumb_cars') }}</span>
         </div>
         <h1 class="font-serif text-white text-3xl md:text-4xl mt-2 mb-1">{{ t('inventory.heading') }}</h1>
-        <div class="inline-block font-sans text-brand-red text-xs bg-brand-red/10 border border-brand-red/30 px-3 py-1 mt-2">
+        <div class="inline-block font-sans text-brand-silver text-xs bg-brand-silver/10 border border-brand-silver/30 px-3 py-1 mt-2">
           {{ t('inventory.available_count', { count: filteredCars.length }) }}
         </div>
       </div>
@@ -108,7 +108,7 @@
 
           <div class="flex items-center justify-between pt-4 mt-4 border-t border-brand-border">
             <span class="font-sans text-gray-500 text-sm">{{ t('inventory.found_count', { count: filteredCars.length }) }}</span>
-            <button @click="resetFilters" class="font-sans text-brand-red text-sm hover:text-red-400 transition-colors">&times; {{ t('inventory.reset') }}</button>
+            <button @click="resetFilters" class="font-sans text-brand-silver text-sm hover:text-gray-400 transition-colors">&times; {{ t('inventory.reset') }}</button>
           </div>
         </div>
 
@@ -128,7 +128,7 @@
         
         <div v-else-if="filteredCars.length === 0" class="text-center py-20 bg-brand-gray border border-brand-border rounded-xl">
           <p class="font-sans text-gray-400 mb-4">{{ t('inventory.no_results') }}</p>
-          <button @click="resetFilters" class="bg-brand-red text-white font-sans text-sm px-6 py-2 hover:bg-red-800 transition-colors rounded">
+          <button @click="resetFilters" class="bg-brand-silver text-brand-black font-sans text-sm px-6 py-2 hover:bg-gray-400 transition-colors rounded">
             {{ t('inventory.reset_filters') }}
           </button>
         </div>

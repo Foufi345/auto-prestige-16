@@ -12,7 +12,7 @@
       </div>
       <RouterLink
         to="/admino139/voitures/nouveau"
-        class="inline-flex items-center gap-2 bg-brand-red text-white font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-800 transition-colors flex-shrink-0"
+        class="inline-flex items-center gap-2 bg-brand-silver text-brand-black font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-gray-400 transition-colors flex-shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2.5"
@@ -49,7 +49,7 @@
           @click="statusFilter = f.value"
           class="font-sans text-xs px-3 py-2 rounded-lg transition-colors border"
           :class="statusFilter === f.value
-            ? 'bg-brand-red text-white border-brand-red'
+            ? 'bg-brand-silver text-brand-black border-brand-silver'
             : 'bg-brand-gray border-brand-border text-gray-400 hover:text-white hover:border-gray-500'"
         >
           {{ f.label }}
@@ -120,7 +120,7 @@
           </div>
           <p class="font-sans text-white font-medium text-sm">{{ car.model }} {{ car.year }}</p>
           <div class="flex flex-wrap gap-3 mt-1">
-            <span class="font-sans text-brand-red text-xs font-semibold">
+            <span class="font-sans text-brand-silver text-xs font-semibold">
               {{ car.price ? fmt(car.price) + ' DZD' : 'Prix non défini' }}
             </span>
             <span v-if="car.mileage != null" class="font-sans text-gray-500 text-xs">
@@ -138,7 +138,7 @@
             class="font-sans text-xs px-2.5 py-1 rounded-full border"
             :class="{
               'bg-green-900/30  text-green-400  border-green-800/50':  car.status === 'available',
-              'bg-red-900/30    text-red-400    border-red-800/50':    car.status === 'sold',
+              'bg-amber-900/30    text-gray-400    border-amber-800/50':    car.status === 'sold',
               'bg-yellow-900/30 text-yellow-400 border-yellow-800/50': car.status === 'reserved',
               'bg-blue-900/30   text-blue-400   border-blue-800/50':   car.status === 'preparation',
             }"
@@ -161,7 +161,7 @@
             @click="openSaleModal(car)"
             class="inline-flex items-center gap-1 font-sans text-xs px-3 py-1.5 rounded-lg border transition-colors"
             :class="car.status === 'reserved'
-              ? 'bg-brand-red/20 border-brand-red/60 text-brand-red hover:bg-brand-red hover:text-white'
+              ? 'bg-brand-silver/20 border-brand-silver/60 text-brand-silver hover:bg-brand-silver hover:text-brand-black'
               : 'bg-green-900/20 border-green-700/50 text-green-400 hover:bg-green-900/60'"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
@@ -220,7 +220,7 @@
           <!-- Delete -->
           <button
             @click="deleteTarget = car"
-            class="p-2 text-gray-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition-colors"
+            class="p-2 text-gray-400 hover:text-gray-400 hover:bg-amber-900/20 rounded-lg transition-colors"
             title="Supprimer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
@@ -257,9 +257,9 @@
         @click.self="deleteTarget = null"
       >
         <div class="bg-brand-gray border border-brand-border rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-          <div class="w-12 h-12 rounded-full bg-red-900/30 border border-red-800/50 flex items-center justify-center mb-4 mx-auto">
+          <div class="w-12 h-12 rounded-full bg-amber-900/30 border border-amber-800/50 flex items-center justify-center mb-4 mx-auto">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-              fill="none" stroke="#C0162A" stroke-width="2"
+              fill="none" stroke="#C8A862" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"/>
               <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
@@ -282,7 +282,7 @@
             <button
               @click="executeDelete"
               :disabled="deleting"
-              class="flex-1 bg-brand-red text-white font-sans text-sm py-2.5 rounded-lg hover:bg-red-800 transition-colors disabled:opacity-50"
+              class="flex-1 bg-brand-silver text-brand-black font-sans text-sm py-2.5 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50"
             >
               {{ deleting ? 'Suppression...' : 'Supprimer' }}
             </button>

@@ -48,7 +48,7 @@
       <div class="mt-12 text-center">
         <RouterLink 
           to="/inventaire" 
-          class="inline-block border border-brand-red text-brand-red font-sans text-sm px-8 py-3 hover:bg-brand-red hover:text-white transition-all duration-300 rounded"
+          class="inline-block border border-brand-silver text-brand-silver font-sans text-sm px-8 py-3 hover:bg-brand-silver hover:text-brand-black transition-all duration-300 rounded"
         >
           {{ t('featured.view_all') }}
         </RouterLink>
@@ -56,13 +56,13 @@
     </section>
 
     <!-- Sell Your Car Banner -->
-    <section class="bg-gradient-to-r from-brand-red to-red-900 py-16 px-4 md:px-8 lg:px-16">
+    <section class="bg-gradient-to-r from-brand-silver to-gray-900 py-16 px-4 md:px-8 lg:px-16">
       <div class="max-w-3xl mx-auto text-center">
         <h2 class="font-serif text-white text-3xl md:text-4xl mb-4">{{ t('sell_banner.title') }}</h2>
-        <p class="font-sans text-red-200 text-base mb-8">{{ t('sell_banner.subtitle') }}</p>
+        <p class="font-sans text-amber-200 text-base mb-8">{{ t('sell_banner.subtitle') }}</p>
         <RouterLink 
           to="/vendre" 
-          class="inline-block bg-white text-brand-red font-sans font-semibold px-8 py-4 hover:bg-gray-100 transition-colors duration-300 rounded"
+          class="inline-block bg-white text-brand-silver font-sans font-semibold px-8 py-4 hover:bg-gray-100 transition-colors duration-300 rounded"
         >
           {{ t('sell_banner.button') }}
         </RouterLink>

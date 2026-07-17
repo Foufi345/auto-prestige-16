@@ -17,7 +17,7 @@
         <span class="font-sans text-xs px-3 py-1.5 rounded-lg bg-green-900/30 text-green-400 border border-green-800/50">
           Acceptées : {{ counts.accepted }}
         </span>
-        <span class="font-sans text-xs px-3 py-1.5 rounded-lg bg-red-900/30 text-red-400 border border-red-800/50">
+        <span class="font-sans text-xs px-3 py-1.5 rounded-lg bg-amber-900/30 text-gray-400 border border-amber-800/50">
           Refusées : {{ counts.rejected }}
         </span>
         <span class="font-sans text-xs px-3 py-1.5 rounded-lg bg-brand-gray border border-brand-border text-gray-400">
@@ -33,7 +33,7 @@
         @click="activeFilter = f.value"
         class="font-sans text-xs px-4 py-2 rounded-lg transition-colors border"
         :class="activeFilter === f.value
-          ? 'bg-brand-red text-white border-brand-red'
+          ? 'bg-brand-silver text-brand-black border-brand-silver'
           : 'bg-brand-gray border-brand-border text-gray-400 hover:text-white hover:border-gray-500'"
       >
         {{ f.label }}
@@ -90,7 +90,7 @@
             :class="{
               'bg-yellow-900/30 text-yellow-400 border-yellow-800/50': p.status === 'pending',
               'bg-green-900/30  text-green-400  border-green-800/50':  p.status === 'accepted',
-              'bg-red-900/30    text-red-400    border-red-800/50':     p.status === 'rejected',
+              'bg-amber-900/30    text-gray-400    border-amber-800/50':     p.status === 'rejected',
             }"
           >
             {{ { pending: 'En attente', accepted: 'Acceptée', rejected: 'Refusée' }[p.status] }}
@@ -166,7 +166,7 @@
             </button>
             <button
               @click="updateStatus(p, 'rejected')"
-              class="inline-flex items-center gap-1.5 bg-red-900/30 border border-red-700/50 text-red-300 font-sans text-sm px-4 py-2 rounded-lg hover:bg-red-900/60 transition-colors"
+              class="inline-flex items-center gap-1.5 bg-amber-900/30 border border-amber-700/50 text-amber-300 font-sans text-sm px-4 py-2 rounded-lg hover:bg-amber-900/60 transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2.5"
@@ -208,7 +208,7 @@
           <!-- Delete — always shown -->
           <button
             @click="deleteProposal(p.id)"
-            class="inline-flex items-center gap-1.5 bg-brand-input border border-red-900/30 text-red-500 font-sans text-sm px-4 py-2 rounded-lg hover:bg-red-900/20 hover:text-red-400 transition-all ml-auto"
+            class="inline-flex items-center gap-1.5 bg-brand-input border border-amber-900/30 text-amber-500 font-sans text-sm px-4 py-2 rounded-lg hover:bg-amber-900/20 hover:text-gray-400 transition-all ml-auto"
             title="Supprimer la proposition"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
@@ -375,7 +375,7 @@ function waLink(p) {
     .replace(/\D/g, '')
     .replace(/^0/, '213')
   const msg = encodeURIComponent(
-    `Bonjour ${p.client_name}, concernant votre ${p.make} ${p.model} ${p.year} proposé à Auto Ouest Plus 13...`
+    `Bonjour ${p.client_name}, concernant votre ${p.make} ${p.model} ${p.year} proposé à Auto Prestige...`
   )
   return `https://wa.me/${num}?text=${msg}`
 }

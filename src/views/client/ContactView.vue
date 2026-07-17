@@ -4,7 +4,7 @@
 
     <!-- HERO -->
     <section class="relative bg-brand-black pt-32 pb-16 px-4 md:px-8 lg:px-16 overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-red/5 blur-3xl pointer-events-none" />
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-silver/5 blur-3xl pointer-events-none" />
       <div class="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-brand-gold/5 blur-3xl pointer-events-none" />
       <div class="relative z-10 max-w-2xl ltr:text-left rtl:text-right">
         <p class="font-sans text-gray-600 text-xs mb-4">
@@ -42,13 +42,13 @@
 
         <!-- Phone -->
         <div class="bg-brand-gray border border-brand-border rounded-xl p-6 text-center hover:border-brand-gold transition-colors duration-300 group">
-          <div class="w-14 h-14 rounded-full bg-brand-red/15 border border-brand-red/30 flex items-center justify-center mx-auto mb-4 group-hover:bg-brand-red/25 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <div class="w-14 h-14 rounded-full bg-brand-silver/15 border border-brand-silver/30 flex items-center justify-center mx-auto mb-4 group-hover:bg-brand-silver/25 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
           </div>
           <h3 class="font-serif text-white text-lg mb-1">{{ t('about.info_phone_label') }}</h3>
           <p class="font-sans text-gray-400 text-sm mb-4">07 70 67 67 95</p>
           <a href="tel:0770676795"
-            class="inline-block bg-brand-red text-white font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-800 transition-colors">
+            class="inline-block bg-brand-silver text-brand-black font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-gray-400 transition-colors">
             {{ t('contact.phone_call') }}
           </a>
         </div>
@@ -59,8 +59,8 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </div>
           <h3 class="font-serif text-white text-lg mb-1">Instagram</h3>
-          <p class="font-sans text-gray-400 text-sm mb-4">@autoouestplus13</p>
-          <a href="https://www.instagram.com/autoouestplus13/" target="_blank" rel="noopener noreferrer"
+          <p class="font-sans text-gray-400 text-sm mb-4">@vipcar213</p>
+          <a href="https://www.instagram.com/vipcar213/" target="_blank" rel="noopener noreferrer"
             class="inline-block border border-brand-gold text-brand-gold font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-brand-gold hover:text-black transition-all">
             {{ t('contact.insta_view') }}
           </a>
@@ -116,7 +116,7 @@
                 class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 resize-none" />
             </div>
             <button type="submit" :disabled="submitting"
-              class="w-full bg-brand-red text-white font-sans font-medium text-sm py-3.5 rounded-lg hover:bg-red-800 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+              class="w-full bg-brand-silver text-brand-black font-sans font-medium text-sm py-3.5 rounded-lg hover:bg-gray-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
               <svg v-if="submitting" class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>

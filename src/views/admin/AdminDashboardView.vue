@@ -23,7 +23,7 @@
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-white font-serif text-lg">Nouvelles propositions</h3>
           <span v-if="pendingProposals.length"
-            class="bg-brand-red text-white text-xs px-2 py-1 rounded-full">
+            class="bg-brand-silver text-brand-black text-xs px-2 py-1 rounded-full">
             {{ pendingProposals.length }}
           </span>
         </div>
@@ -146,8 +146,8 @@ onMounted(async () => {
           {
             label: 'Ventes',
             data: monthlySales,
-            borderColor: '#C0162A',
-            backgroundColor: '#C0162A20',
+            borderColor: '#C8A862',
+            backgroundColor: '#C8A86220',
             tension: 0.3,
             fill: true
           },

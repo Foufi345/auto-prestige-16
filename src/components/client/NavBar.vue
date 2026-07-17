@@ -2,14 +2,14 @@
   <nav
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
     :class="scrolled
-      ? 'bg-brand-black/95 backdrop-blur-md border-b border-brand-red'
+      ? 'bg-brand-black/95 backdrop-blur-md border-b border-brand-silver'
       : 'bg-transparent'"
   >
     <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex items-center justify-between h-16 md:h-20">
 
       <!-- LOGO -->
       <RouterLink to="/" class="flex-shrink-0">
-        <img src="/logo-ouest-plus-13.svg" alt="Auto Ouest Plus 13 Logo" class="h-8 md:h-10 w-auto object-contain drop-shadow-lg">
+        <img src="/auto-prestige-logo.svg" alt="Auto Prestige Logo" class="h-8 md:h-10 w-auto object-contain drop-shadow-lg">
       </RouterLink>
 
       <!-- DESKTOP NAV -->
@@ -70,7 +70,7 @@
 
         <RouterLink
           to="/vendre"
-          class="font-sans text-sm bg-brand-red text-white px-5 py-2.5 hover:bg-red-800 transition-colors duration-200"
+          class="font-sans text-sm bg-brand-silver text-brand-black px-5 py-2.5 hover:bg-gray-400 transition-colors duration-200"
         >
           {{ t('nav.sell') }}
         </RouterLink>
@@ -136,7 +136,7 @@
         <div class="p-4">
           <RouterLink
             to="/vendre"
-            class="block font-sans text-base bg-brand-red text-white text-center py-3 px-6 hover:bg-red-800 transition-colors"
+            class="block font-sans text-base bg-brand-silver text-brand-black text-center py-3 px-6 hover:bg-gray-400 transition-colors"
             @click="mobileOpen = false"
           >
             {{ t('nav.sell') }}

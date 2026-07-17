@@ -1,7 +1,7 @@
 <template>
   <RouterLink
     :to="'/voitures/' + car.id"
-    class="block bg-brand-gray border border-brand-border rounded-xl overflow-hidden hover:border-brand-red transition-colors duration-300 hover:-translate-y-1 transition-transform group ltr:text-left rtl:text-right"
+    class="block bg-brand-gray border border-brand-border rounded-xl overflow-hidden hover:border-brand-silver transition-colors duration-300 hover:-translate-y-1 transition-transform group ltr:text-left rtl:text-right"
   >
     <!-- Image Area -->
     <div class="h-70 sm:h-72 bg-brand-input relative overflow-hidden">
@@ -29,7 +29,7 @@
 
       <span
         v-if="car.condition === 'new'"
-        class="absolute top-3 ltr:right-3 rtl:left-3 bg-brand-red text-white font-sans text-xs px-2 py-1 z-10 rounded-sm"
+        class="absolute top-3 ltr:right-3 rtl:left-3 bg-brand-silver text-brand-black font-sans text-xs px-2 py-1 z-10 rounded-sm"
       >
         {{ t('card.new') }}
       </span>
@@ -45,7 +45,7 @@
     <div class="p-4">
       <div class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">{{ car.make }}</div>
       <div class="font-serif text-white text-lg font-semibold">{{ car.model }} {{ car.year }}</div>
-      <div class="font-sans text-brand-red font-bold text-base mt-1 mb-3">
+      <div class="font-sans text-brand-silver font-bold text-base mt-1 mb-3">
         <span v-if="car.price">{{ formatPrice(car.price) }} DZD</span>
         <span v-else>{{ t('card.contact_showroom') }}</span>
       </div>

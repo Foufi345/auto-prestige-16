@@ -4,7 +4,7 @@
 
     <!-- HERO HEADER -->
     <section class="relative bg-brand-black pt-32 pb-16 px-4 md:px-8 lg:px-16 overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-red/5 blur-3xl pointer-events-none" />
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-silver/5 blur-3xl pointer-events-none" />
       <div class="absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-brand-gold/5 blur-3xl pointer-events-none" />
       <div class="relative z-10 max-w-2xl ltr:text-left rtl:text-right">
         <p class="font-sans text-gray-600 text-xs mb-4">{{ t('sell_page.breadcrumb') }}</p>
@@ -24,7 +24,7 @@
       <div class="max-w-3xl mx-auto flex flex-col sm:flex-row gap-4">
         <div v-for="g in guarantees" :key="g.text"
           class="flex items-center gap-3 flex-1">
-          <div class="w-8 h-8 rounded-full bg-brand-red/15 border border-brand-red/30 flex items-center justify-center flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-brand-silver/15 border border-brand-silver/30 flex items-center justify-center flex-shrink-0">
             <span v-html="g.icon" />
           </div>
           <span class="font-sans text-gray-400 text-sm">{{ g.text }}</span>
@@ -55,7 +55,7 @@
           </button>
           <RouterLink
             to="/inventaire"
-            class="bg-brand-red text-white font-sans text-sm px-6 py-3 rounded-lg hover:bg-red-800 transition-colors text-center"
+            class="bg-brand-silver text-brand-black font-sans text-sm px-6 py-3 rounded-lg hover:bg-gray-400 transition-colors text-center"
           >
             {{ t('sell_page.view_inventory') }}
           </RouterLink>
@@ -74,7 +74,7 @@
               <div
                 class="w-7 h-7 rounded-full flex items-center justify-center font-sans text-xs font-bold flex-shrink-0 border"
                 :class="i <= currentStep
-                  ? 'bg-brand-red border-brand-red text-white'
+                  ? 'bg-brand-silver border-brand-silver text-brand-black'
                   : 'bg-transparent border-brand-border text-gray-600'"
               >
                 {{ i + 1 }}
@@ -88,7 +88,7 @@
             </div>
             <div v-if="i < steps.length - 1"
               class="flex-1 h-px mx-3"
-              :class="i < currentStep ? 'bg-brand-red' : 'bg-brand-border'"
+              :class="i < currentStep ? 'bg-brand-silver' : 'bg-brand-border'"
             />
           </div>
         </div>
@@ -96,7 +96,7 @@
         <!-- BLOCK A: Vos coordonnées -->
         <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-5 ltr:text-left rtl:text-right">
           <div class="flex items-center gap-2 mb-5">
-            <div class="w-6 h-6 rounded-full bg-brand-red flex items-center justify-center flex-shrink-0">
+            <div class="w-6 h-6 rounded-full bg-brand-silver flex items-center justify-center flex-shrink-0">
               <span class="font-sans text-white text-xs font-bold">1</span>
             </div>
             <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step1').toUpperCase() }}</p>
@@ -151,7 +151,7 @@
         <!-- BLOCK B: Votre véhicule -->
         <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-5 ltr:text-left rtl:text-right">
           <div class="flex items-center gap-2 mb-5">
-            <div class="w-6 h-6 rounded-full bg-brand-red flex items-center justify-center flex-shrink-0">
+            <div class="w-6 h-6 rounded-full bg-brand-silver flex items-center justify-center flex-shrink-0">
               <span class="font-sans text-white text-xs font-bold">2</span>
             </div>
             <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step2').toUpperCase() }}</p>
@@ -254,7 +254,7 @@
         <!-- BLOCK C: Photos -->
         <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-8 ltr:text-left rtl:text-right">
           <div class="flex items-center gap-2 mb-5">
-            <div class="w-6 h-6 rounded-full bg-brand-red flex items-center justify-center flex-shrink-0">
+            <div class="w-6 h-6 rounded-full bg-brand-silver flex items-center justify-center flex-shrink-0">
               <span class="font-sans text-white text-xs font-bold">3</span>
             </div>
             <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step3_title') }}</p>
@@ -266,7 +266,7 @@
         <!-- Error -->
         <div
           v-if="errorMsg"
-          class="bg-red-900/30 border border-red-800/60 text-red-300 font-sans text-sm px-4 py-3 rounded-lg mb-5 flex items-center gap-2"
+          class="bg-amber-900/30 border border-amber-800/60 text-amber-300 font-sans text-sm px-4 py-3 rounded-lg mb-5 flex items-center gap-2"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="2"
@@ -282,7 +282,7 @@
         <button
           @click="submitProposal"
           :disabled="submitting"
-          class="w-full bg-brand-red text-white font-sans font-medium text-base py-4 rounded-lg hover:bg-red-800 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          class="w-full bg-brand-silver text-brand-black font-sans font-medium text-base py-4 rounded-lg hover:bg-gray-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           <svg
             v-if="submitting"
@@ -354,15 +354,15 @@ const form = reactive({
 const guarantees = computed(() => [
   {
     text: t('sell_page.guarantee1'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   },
   {
     text: t('sell_page.guarantee2'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`,
   },
   {
     text: t('sell_page.guarantee3'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0162A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
   },
 ])
 
