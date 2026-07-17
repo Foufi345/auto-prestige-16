@@ -72,7 +72,7 @@
     <!-- Active filters + reset -->
     <div class="flex items-center justify-between mt-4 pt-4 border-t border-white/10">
       <span class="text-gray-400 text-sm">{{ filteredCount }} véhicule(s) trouvé(s)</span>
-      <button @click="resetFilters" class="text-brand-red text-sm hover:text-red-400 transition">
+      <button @click="resetFilters" class="text-brand-silver text-sm hover:text-gray-400 transition">
         Réinitialiser les filtres
       </button>
     </div>

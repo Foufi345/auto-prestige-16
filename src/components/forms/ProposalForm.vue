@@ -57,14 +57,14 @@
             <div v-for="(img, i) in uploadedImages" :key="i" class="relative aspect-square rounded-lg overflow-hidden">
               <img :src="getCarImageUrl(img, { width: 200, height: 200 })" class="w-full h-full object-cover" />
               <button @click="removeImage(i)" type="button"
-                class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">×</button>
+                class="absolute top-1 right-1 bg-amber-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">×</button>
             </div>
           </div>
         </div>
 
         <!-- Submit -->
         <button type="submit" :disabled="submitting"
-          class="w-full bg-brand-red text-white py-4 font-medium text-lg hover:bg-red-700 transition rounded-lg disabled:opacity-50">
+          class="w-full bg-brand-silver text-brand-black py-4 font-medium text-lg hover:bg-amber-700 transition rounded-lg disabled:opacity-50">
           {{ submitting ? 'Envoi en cours...' : 'Envoyer ma proposition' }}
         </button>
       </form>

@@ -8,7 +8,7 @@
     "select_language": "Langue"
   },
   "hero": {
-    "tagline": "Tlemcen · Koudia · Algérie",
+    "tagline": "Alger · Draria · Algérie",
     "heading1": "L'excellence",
     "heading2": "automobile",
     "heading3": "à votre portée",
@@ -37,13 +37,13 @@
   "footer": {
     "map_title": "Passez nous voir au showroom",
     "map_subtitle": "Nous serons ravis de vous accueillir et de vous présenter nos véhicules d'exception.",
-    "tagline": "Showroom automobile premium à Tlemcen. Achat, Vente, Échange et Dépôt vente.",
-    "address": "📍 Koudia, Tlemcen, Algérie",
+    "tagline": "Showroom automobile premium à Alger. Achat, Vente, Échange et Dépôt vente.",
+    "address": "📍 Draria, Alger, Algérie",
     "phone": "📞 0780 82 13 58",
     "hours": "Dim–Ven : 9h–18h",
     "navigation": "Navigation",
     "join_us": "Nous rejoindre",
-    "rights": "© {year} Auto Ouest Plus 13. Tous droits réservés. by {author}"
+    "rights": "© {year} Auto Prestige. Tous droits réservés. by {author}"
   },
   "card": {
     "featured": "EN VEDETTE",
@@ -53,7 +53,7 @@
     "view_details": "Voir la fiche"
   },
   "whatsapp": {
-    "message": "Bonjour Auto Ouest Plus 13, je souhaite avoir des informations sur vos véhicules."
+    "message": "Bonjour Auto Prestige, je souhaite avoir des informations sur vos véhicules."
   },
   "inventory": {
     "breadcrumb_home": "Accueil",
@@ -101,7 +101,7 @@
     "breadcrumb_about": "À propos",
     "tagline": "NOTRE HISTOIRE",
     "title": "Votre partenaire automobile de confiance",
-    "description": "Depuis plus de 5 ans, Auto Ouest Plus 13 accompagne les passionnés d'automobile à Tlemcen et dans toute la région ouest de l'Algérie. Notre engagement : vous proposer des véhicules de qualité, à des prix transparents, avec un service irréprochable.",
+    "description": "Depuis plus de 5 ans, Auto Prestige accompagne les passionnés d'automobile à Draria et dans toute la région d'Alger. Notre engagement : vous proposer des véhicules de qualité, à des prix transparents, avec un service irréprochable.",
     "values_tagline": "CE QUI NOUS DÉFINIT",
     "values_title": "Nos valeurs",
     "value1_title": "Transparence",
@@ -124,9 +124,9 @@
     "service4_desc": "Confiez-nous votre véhicule en dépôt vente. Nous nous chargeons de la mise en valeur et de la vente à votre place.",
     "showroom_tagline": "OÙ NOUS TROUVER",
     "showroom_title": "Venez nous rendre visite",
-    "showroom_desc": "Notre showroom est situé à Koudia, Tlemcen. Un espace moderne et accueillant où vous pouvez découvrir nos véhicules dans les meilleures conditions.",
+    "showroom_desc": "Notre showroom est situé à Draria, Alger. Un espace moderne et accueillant où vous pouvez découvrir nos véhicules dans les meilleures conditions.",
     "info_address_label": "ADRESSE",
-    "info_address_val": "Koudia, Tlemcen, Algérie",
+    "info_address_val": "Draria, Alger, Algérie",
     "info_phone_label": "TÉLÉPHONE",
     "info_phone_val": "0770 67 67 95 · 05 60 13 00 25 · 05 60 13 00 65",
     "info_hours_label": "HORAIRES",
@@ -173,7 +173,7 @@
     "info_tagline": "INFORMATIONS PRATIQUES",
     "info_title": "Notre showroom",
     "address_title": "Adresse",
-    "address_val": "Koudia, Tlemcen, Wilaya de Tlemcen, Algérie",
+    "address_val": "Draria, Alger, Wilaya d'Alger, Algérie",
     "hours_title": "Horaires d'ouverture",
     "hours_days": "Dimanche – Vendredi",
     "hours_time": "9h00 – 18h00",

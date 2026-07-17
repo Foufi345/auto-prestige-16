@@ -12,7 +12,7 @@
       </div>
       <button
         @click="showForm = true"
-        class="inline-flex items-center gap-2 bg-brand-red text-white font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-800 transition-colors flex-shrink-0"
+        class="inline-flex items-center gap-2 bg-brand-silver text-brand-black font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-gray-400 transition-colors flex-shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2.5"
@@ -103,7 +103,7 @@
           <!-- Deal Details -->
           <div>
             <p class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1">Détails de la vente</p>
-            <p class="font-sans text-brand-red text-sm font-semibold">{{ fmt(sale.sale_price) }} DZD</p>
+            <p class="font-sans text-brand-silver text-sm font-semibold">{{ fmt(sale.sale_price) }} DZD</p>
             <p class="font-sans text-gray-500 text-xs mt-0.5">{{ formatDate(sale.sale_date) }}</p>
           </div>
         </div>
@@ -112,7 +112,7 @@
         <div class="flex items-center gap-2 flex-shrink-0">
           <button
             @click="deleteTarget = sale"
-            class="p-2 text-gray-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition-colors"
+            class="p-2 text-gray-400 hover:text-gray-400 hover:bg-amber-900/20 rounded-lg transition-colors"
             title="Supprimer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
@@ -249,8 +249,8 @@
               </div>
             </div>
 
-            <div v-if="submitError" class="mb-6 p-4 bg-red-900/30 border border-red-800/50 rounded-lg">
-              <p class="text-red-400 text-sm">{{ submitError }}</p>
+            <div v-if="submitError" class="mb-6 p-4 bg-amber-900/30 border border-amber-800/50 rounded-lg">
+              <p class="text-gray-400 text-sm">{{ submitError }}</p>
             </div>
 
             <div class="flex gap-3 justify-end mt-4">
@@ -264,7 +264,7 @@
               <button
                 type="submit"
                 :disabled="submitting"
-                class="bg-brand-red text-white font-sans text-sm px-6 py-2.5 rounded-lg hover:bg-red-800 transition-colors disabled:opacity-50"
+                class="bg-brand-silver text-brand-black font-sans text-sm px-6 py-2.5 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50"
               >
                 {{ submitting ? 'Enregistrement...' : 'Enregistrer' }}
               </button>
@@ -282,9 +282,9 @@
         @click.self="deleteTarget = null"
       >
         <div class="bg-brand-gray border border-brand-border rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-          <div class="w-12 h-12 rounded-full bg-red-900/30 border border-red-800/50 flex items-center justify-center mb-4 mx-auto">
+          <div class="w-12 h-12 rounded-full bg-amber-900/30 border border-amber-800/50 flex items-center justify-center mb-4 mx-auto">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-              fill="none" stroke="#C0162A" stroke-width="2"
+              fill="none" stroke="#C8A862" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"/>
               <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
@@ -307,7 +307,7 @@
             <button
               @click="executeDelete"
               :disabled="deleting"
-              class="flex-1 bg-brand-red text-white font-sans text-sm py-2.5 rounded-lg hover:bg-red-800 transition-colors disabled:opacity-50"
+              class="flex-1 bg-brand-silver text-brand-black font-sans text-sm py-2.5 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50"
             >
               {{ deleting ? 'Suppression...' : 'Supprimer' }}
             </button>

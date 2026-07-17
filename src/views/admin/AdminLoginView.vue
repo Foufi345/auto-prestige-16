@@ -3,7 +3,7 @@
 
     <!-- Background decoration -->
     <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
-      <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-red/5 blur-3xl" />
+      <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-silver/5 blur-3xl" />
       <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-brand-gold/5 blur-3xl" />
     </div>
 
@@ -12,7 +12,7 @@
 
       <!-- Brand header above card -->
       <div class="text-center mb-8 flex flex-col items-center">
-        <img src="/logo-ouest-plus-13.svg" alt="Auto Ouest Plus 13 Logo" class="h-16 w-auto object-contain drop-shadow-lg">
+        <img src="/auto-prestige-logo.svg" alt="Auto Prestige Logo" class="h-16 w-auto object-contain drop-shadow-lg">
       </div>
 
       <!-- Card -->
@@ -27,7 +27,7 @@
         <!-- Error alert -->
         <div
           v-if="errorMsg"
-          class="bg-red-900/30 border border-red-800/60 text-red-300 font-sans text-sm px-4 py-3 rounded-lg mb-6 flex items-center gap-2"
+          class="bg-amber-900/30 border border-amber-800/60 text-amber-300 font-sans text-sm px-4 py-3 rounded-lg mb-6 flex items-center gap-2"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           {{ errorMsg }}
@@ -75,7 +75,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="w-full bg-brand-red text-white font-sans font-medium text-sm py-3.5 rounded-lg hover:bg-red-800 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+            class="w-full bg-brand-silver text-brand-black font-sans font-medium text-sm py-3.5 rounded-lg hover:bg-gray-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
           >
             <svg
               v-if="loading"

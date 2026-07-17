@@ -15,7 +15,7 @@
         <div v-for="(car, i) in featuredCars" :key="i" ref="carCards" class="car-card opacity-0 translate-y-12 bg-brand-black border border-white/5 group cursor-pointer overflow-hidden rounded-sm">
           <div class="aspect-w-16 aspect-h-10 bg-gray-900 relative overflow-hidden">
             <img :src="car.image" :alt="car.name" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute top-4 right-4 bg-brand-red text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">
+            <div class="absolute top-4 right-4 bg-brand-silver text-brand-black text-xs font-bold px-3 py-1 uppercase tracking-wider">
               Nouveau
             </div>
           </div>

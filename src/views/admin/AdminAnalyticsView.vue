@@ -12,7 +12,7 @@
       </div>
       <button
         @click="showSaleModal = true"
-        class="inline-flex items-center gap-2 bg-brand-red text-white font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-red-800 transition-colors flex-shrink-0"
+        class="inline-flex items-center gap-2 bg-brand-silver text-brand-black font-sans text-sm px-5 py-2.5 rounded-lg hover:bg-gray-400 transition-colors flex-shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2.5"
@@ -33,7 +33,7 @@
         <p class="font-sans text-gray-600 text-xs mt-1">Cumulé total</p>
       </div>
 
-      <div class="bg-brand-gray border border-brand-border rounded-xl p-5 border-l-4 border-l-brand-red">
+      <div class="bg-brand-gray border border-brand-border rounded-xl p-5 border-l-4 border-l-brand-silver">
         <p class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-2">Véhicules vendus</p>
         <p class="font-serif text-white text-2xl font-bold">{{ allSales.length }}</p>
         <p class="font-sans text-gray-600 text-xs mt-1">Au total</p>
@@ -69,7 +69,7 @@
           <span class="font-sans text-gray-600 text-xs">{{ m.count || '' }}</span>
           <div
             class="w-full rounded-t-sm transition-all duration-500"
-            :class="m.isCurrent ? 'bg-brand-gold' : 'bg-brand-red/50 hover:bg-brand-red'"
+            :class="m.isCurrent ? 'bg-brand-gold' : 'bg-brand-silver/50 hover:bg-brand-silver'"
             :style="{ height: barH(m.count) + '%', minHeight: '4px' }"
           />
           <span class="font-sans text-gray-600 text-xs">{{ m.name }}</span>
@@ -97,7 +97,7 @@
             </span>
             <div class="flex-1 bg-brand-input rounded-full h-2 overflow-hidden">
               <div
-                class="h-full bg-brand-red rounded-full transition-all duration-700"
+                class="h-full bg-brand-silver rounded-full transition-all duration-700"
                 :style="{ width: (item.count / topMakes[0].count * 100) + '%' }"
               />
             </div>

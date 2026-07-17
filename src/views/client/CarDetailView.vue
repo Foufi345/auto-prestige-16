@@ -4,7 +4,7 @@
 
     <!-- Loading state -->
     <div v-if="loading" class="flex items-center justify-center h-screen">
-      <div class="w-10 h-10 border-2 border-brand-red border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-10 h-10 border-2 border-brand-silver border-t-transparent rounded-full animate-spin"></div>
     </div>
 
     <div v-else-if="car" class="pt-32 pb-16 px-4 md:px-8 lg:px-16">
@@ -82,7 +82,7 @@
                 <p class="text-gray-400 text-lg mt-1">{{ car.year }}</p>
               </div>
               <div class="ltr:sm:text-right rtl:sm:text-left">
-                <p class="text-brand-red font-serif text-3xl md:text-4xl whitespace-nowrap">
+                <p class="text-brand-silver font-serif text-3xl md:text-4xl whitespace-nowrap">
                   {{ Number(car.price).toLocaleString('fr-DZ') }}
                 </p>
                 <p class="text-gray-400 text-sm">DZD</p>
@@ -216,7 +216,7 @@ const specs = computed(() => [
 
 const whatsappLink = computed(() => {
   const msg = encodeURIComponent(
-    `Bonjour Auto Ouest Plus 13, je suis intéressé(e) par le ${car.value?.make} ${car.value?.model} ${car.value?.year} à ${Number(car.value?.price).toLocaleString('fr-DZ')} DZD.`
+    `Bonjour Auto Prestige, je suis intéressé(e) par le ${car.value?.make} ${car.value?.model} ${car.value?.year} à ${Number(car.value?.price).toLocaleString('fr-DZ')} DZD.`
   )
   return `https://wa.me/213770312951?text=${msg}`
 })
