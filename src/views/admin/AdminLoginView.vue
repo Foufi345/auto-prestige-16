@@ -4,7 +4,7 @@
     <!-- Background decoration -->
     <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
       <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-silver/5 blur-3xl" />
-      <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-brand-gold/5 blur-3xl" />
+      <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-brand-red/5 blur-3xl" />
     </div>
 
     <!-- Login card -->
@@ -12,7 +12,7 @@
 
       <!-- Brand header above card -->
       <div class="text-center mb-8 flex flex-col items-center">
-        <img src="/auto-prestige-logo.svg" alt="Auto Prestige Logo" class="h-16 w-auto object-contain drop-shadow-lg">
+        <img src="/rais-cars-logo.png" alt="RAIS CARS Logo" class="h-20 w-auto object-contain drop-shadow-[0_4px_20px_rgba(225,6,19,0.25)]">
       </div>
 
       <!-- Card -->
@@ -45,7 +45,7 @@
               type="email"
               required
               autocomplete="email"
-              class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+              class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-brand-steel"
             />
           </div>
 
@@ -59,7 +59,7 @@
                 :type="showPassword ? 'text' : 'password'"
                 required
                 autocomplete="current-password"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 pr-11 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 pr-11 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-brand-steel"
               />
               <button
                 type="button"
@@ -75,7 +75,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="w-full bg-brand-silver text-brand-black font-sans font-medium text-sm py-3.5 rounded-lg hover:bg-gray-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+            class="w-full bg-brand-red text-white font-sans font-semibold text-sm py-3.5 rounded-lg hover:bg-brand-red-hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2 shadow-md"
           >
             <svg
               v-if="loading"

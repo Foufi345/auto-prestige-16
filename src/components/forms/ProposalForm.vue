@@ -8,7 +8,7 @@
 
         <!-- Client Info -->
         <div class="bg-brand-gray rounded-xl p-6 border border-white/10">
-          <h3 class="text-brand-gold font-sans text-sm uppercase tracking-wider mb-4">Vos coordonnées</h3>
+          <h3 class="text-brand-red font-sans text-sm uppercase tracking-wider mb-4">Vos coordonnées</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input v-model="form.clientName" required placeholder="Nom complet"
               class="bg-black/40 text-white border border-white/20 rounded-lg px-4 py-3 w-full" />
@@ -21,7 +21,7 @@
 
         <!-- Vehicle Info -->
         <div class="bg-brand-gray rounded-xl p-6 border border-white/10">
-          <h3 class="text-brand-gold font-sans text-sm uppercase tracking-wider mb-4">Votre véhicule</h3>
+          <h3 class="text-brand-red font-sans text-sm uppercase tracking-wider mb-4">Votre véhicule</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <input v-model="form.make" required placeholder="Marque (ex: Audi)"
               class="bg-black/40 text-white border border-white/20 rounded-lg px-4 py-3 w-full" />
@@ -45,11 +45,11 @@
 
         <!-- Photo Upload -->
         <div class="bg-brand-gray rounded-xl p-6 border border-white/10">
-          <h3 class="text-brand-gold font-sans text-sm uppercase tracking-wider mb-4">Photos du véhicule</h3>
+          <h3 class="text-brand-red font-sans text-sm uppercase tracking-wider mb-4">Photos du véhicule</h3>
           <button type="button" @click="openUploadWidget"
-            class="border-2 border-dashed border-white/30 rounded-xl p-8 w-full text-center hover:border-brand-gold transition group">
+            class="border-2 border-dashed border-white/30 rounded-xl p-8 w-full text-center hover:border-brand-red/60 transition group">
             <span class="text-4xl mb-2 block">📷</span>
-            <span class="text-white group-hover:text-brand-gold transition">Ajouter des photos</span>
+            <span class="text-white group-hover:text-brand-red transition">Ajouter des photos</span>
             <span class="text-gray-400 text-sm block mt-1">JPEG, PNG — max 5MB par image</span>
           </button>
           <!-- Preview grid -->

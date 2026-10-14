@@ -65,7 +65,7 @@
 
       <!-- Page title -->
       <div class="mb-8">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">
           {{ isEditMode ? 'MODIFICATION' : 'NOUVEAU VÉHICULE' }}
         </p>
         <h1 class="font-serif text-white text-2xl">
@@ -98,7 +98,7 @@
 
           <!-- SECTION 1: Informations générales -->
           <div class="bg-brand-gray border border-brand-border rounded-xl p-6">
-            <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-5">
+            <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-5">
               INFORMATIONS GÉNÉRALES
             </p>
 
@@ -112,7 +112,7 @@
                   v-model="form.vin"
                   type="text"
                   placeholder="Optionnel"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                 />
               </div>
 
@@ -124,7 +124,7 @@
                   v-model="form.make"
                   type="text"
                   placeholder="Ex: Audi, Kia, Mercedes"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                   :class="{ 'border-amber-600': errors.make }"
                 />
                 <p v-if="errors.make" class="font-sans text-gray-400 text-xs mt-1">{{ errors.make }}</p>
@@ -138,7 +138,7 @@
                   v-model="form.model"
                   type="text"
                   placeholder="Ex: RS6, Sportage, GLE"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                   :class="{ 'border-amber-600': errors.model }"
                 />
                 <p v-if="errors.model" class="font-sans text-gray-400 text-xs mt-1">{{ errors.model }}</p>
@@ -154,7 +154,7 @@
                   :min="1990"
                   :max="new Date().getFullYear() + 1"
                   placeholder="Ex: 2023"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                   :class="{ 'border-amber-600': errors.year }"
                 />
                 <p v-if="errors.year" class="font-sans text-gray-400 text-xs mt-1">{{ errors.year }}</p>
@@ -168,7 +168,7 @@
                   v-model.number="form.price"
                   type="number"
                   placeholder="Ex: 367000000"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                 />
               </div>
 
@@ -180,7 +180,7 @@
                   v-model.number="form.mileage"
                   type="number"
                   placeholder="Ex: 0 ou 45000"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                 />
               </div>
 
@@ -192,7 +192,7 @@
                   v-model="form.color"
                   type="text"
                   placeholder="Ex: Noir Mythos, Blanc"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                 />
               </div>
 
@@ -202,7 +202,7 @@
                 </label>
                 <select
                   v-model="form.fuel_type"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 >
                   <option value="">Choisir...</option>
                   <option>Essence</option>
@@ -219,7 +219,7 @@
                 </label>
                 <select
                   v-model="form.transmission"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 >
                   <option value="">Choisir...</option>
                   <option>Automatique</option>
@@ -233,7 +233,7 @@
                 </label>
                 <select
                   v-model="form.body_type"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 >
                   <option value="">Choisir...</option>
                   <option>Citadine</option><option>Compacte</option>
@@ -250,7 +250,7 @@
                 </label>
                 <select
                   v-model="form.condition"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 >
                   <option value="used">Occasion</option>
                   <option value="new">Neuf</option>
@@ -263,7 +263,7 @@
                 </label>
                 <select
                   v-model="form.status"
-                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                  class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 >
                   <option value="available">Disponible</option>
                   <option value="sold">Vendu</option>
@@ -297,7 +297,7 @@
 
           <!-- SECTION 2: Description publique -->
           <div class="bg-brand-gray border border-brand-border rounded-xl p-6">
-            <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-2">
+            <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-2">
               DESCRIPTION PUBLIQUE
             </p>
             <p class="font-sans text-gray-500 text-xs mb-4">
@@ -307,7 +307,7 @@
               v-model="form.description"
               rows="5"
               placeholder="Décrivez le véhicule : équipements, historique, état général, options importantes..."
-              class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 resize-none"
+              class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600 resize-none"
             />
             <p class="font-sans text-gray-600 text-xs text-right mt-1">
               {{ form.description.length }} / 2000 caractères
@@ -315,7 +315,7 @@
           </div>
 
           <!-- SECTION 3: Notes admin privées -->
-          <div class="bg-brand-gray border border-l-4 border-brand-border border-l-brand-gold rounded-xl p-6">
+          <div class="bg-brand-gray border border-l-4 border-brand-border border-l-brand-red rounded-xl p-6">
             <div class="flex items-center gap-2 mb-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                 fill="none" stroke="#C9A84C" stroke-width="2"
@@ -323,7 +323,7 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                 <path d="M7 11V7a5 5 0 0110 0v4"/>
               </svg>
-              <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">
+              <p class="font-sans text-brand-red text-xs uppercase tracking-widest">
                 NOTES PRIVÉES — ADMIN UNIQUEMENT
               </p>
             </div>
@@ -334,13 +334,13 @@
               v-model="form.admin_notes"
               rows="3"
               placeholder="Historique d'achat, marge bénéficiaire, contact fournisseur, remarques internes..."
-              class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-700 resize-none"
+              class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-700 resize-none"
             />
           </div>
 
           <!-- SECTION 4: Photos -->
           <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-6">
-            <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-2">
+            <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-2">
               PHOTOS DU VÉHICULE
             </p>
             <p class="font-sans text-gray-500 text-xs mb-5">
@@ -401,7 +401,7 @@
 
               <!-- Featured badge -->
               <div v-if="form.featured"
-                class="absolute top-2 left-2 bg-brand-gold text-black font-sans text-xs px-2 py-0.5 font-medium rounded">
+                class="absolute top-2 left-2 bg-brand-red text-black font-sans text-xs px-2 py-0.5 font-medium rounded">
                 EN VEDETTE
               </div>
 
@@ -417,7 +417,7 @@
             </div>
 
             <div class="p-4">
-              <p class="font-sans text-brand-gold text-xs uppercase tracking-wider mb-1">
+              <p class="font-sans text-brand-red text-xs uppercase tracking-wider mb-1">
                 {{ form.make || 'Marque' }}
               </p>
               <p class="font-serif text-white text-base font-semibold">
@@ -470,9 +470,9 @@
             <div class="flex items-center gap-2 mt-2">
               <span
                 class="w-2 h-2 rounded-full flex-shrink-0"
-                :class="form.featured ? 'bg-brand-gold' : 'bg-brand-border'"
+                :class="form.featured ? 'bg-brand-red' : 'bg-brand-border'"
               />
-              <span class="font-sans text-sm" :class="form.featured ? 'text-brand-gold' : 'text-gray-600'">
+              <span class="font-sans text-sm" :class="form.featured ? 'text-brand-red' : 'text-gray-600'">
                 {{ form.featured ? 'En vedette' : 'Non mis en vedette' }}
               </span>
             </div>

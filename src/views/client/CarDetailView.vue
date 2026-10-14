@@ -59,7 +59,7 @@
             <div v-if="car.images?.length > 1" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
               <button v-for="(_, i) in car.images" :key="i" @click="currentImage = i"
                 class="w-2 h-2 rounded-full transition-all"
-                :class="currentImage === i ? 'bg-brand-gold w-6' : 'bg-white/40'" />
+                :class="currentImage === i ? 'bg-brand-red w-6' : 'bg-white/40'" />
             </div>
 
             <!-- Image counter -->
@@ -73,16 +73,16 @@
             <!-- Title + Price -->
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div>
-                <p class="text-brand-gold text-sm uppercase tracking-widest font-sans mb-1">
+                <p class="text-brand-red text-sm uppercase tracking-widest font-display font-semibold mb-1">
                   {{ car.condition === 'new' ? 'Neuf' : 'Occasion' }} · {{ car.body_type }}
                 </p>
-                <h1 class="font-serif text-white text-3xl md:text-4xl">
+                <h1 class="font-display font-bold text-white text-3xl md:text-4xl">
                   {{ car.make }} {{ car.model }}
                 </h1>
                 <p class="text-gray-400 text-lg mt-1">{{ car.year }}</p>
               </div>
               <div class="ltr:sm:text-right rtl:sm:text-left">
-                <p class="text-brand-silver font-serif text-3xl md:text-4xl whitespace-nowrap">
+                <p class="text-brand-white font-display font-bold text-3xl md:text-4xl whitespace-nowrap">
                   {{ Number(car.price).toLocaleString('fr-DZ') }}
                 </p>
                 <p class="text-gray-400 text-sm">DZD</p>
@@ -96,20 +96,20 @@
                 💬 Contacter sur WhatsApp
               </a>
 
-              <a :href="`tel:0770676795`"
-                class="flex items-center justify-center gap-2 border border-white/20 hover:border-brand-gold text-white py-3 rounded-lg font-medium transition w-full">
-                📞 Appeler maintenant
+              <a :href="`tel:0796706165`"
+                class="flex items-center justify-center gap-2 border border-brand-border hover:border-brand-silver text-white py-3 rounded-lg font-medium transition w-full">
+                📞 Appeler maintenant (0796 70 61 65)
               </a>
 
               <router-link to="/sell"
-                class="flex items-center justify-center gap-2 border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-black py-3 rounded-lg font-medium transition w-full text-sm">
+                class="flex items-center justify-center gap-2 border border-brand-red/40 text-brand-red hover:bg-brand-red hover:text-white py-3 rounded-lg font-medium transition w-full text-sm">
                 🚗 Proposer votre véhicule
               </router-link>
             </div>
 
             <!-- Specs Grid -->
             <div class="bg-brand-gray rounded-xl p-6 border border-white/10">
-              <h2 class="text-brand-gold text-xs uppercase tracking-widest font-sans mb-4">Caractéristiques</h2>
+              <h2 class="text-brand-red text-xs uppercase tracking-widest font-display font-semibold mb-4">Caractéristiques</h2>
               <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div v-for="spec in specs" :key="spec.label" class="space-y-1">
                   <p class="text-gray-500 text-xs uppercase tracking-wide">{{ spec.label }}</p>
@@ -120,17 +120,17 @@
 
             <!-- Description -->
             <div v-if="car.description" class="bg-brand-gray rounded-xl p-6 border border-white/10">
-              <h2 class="text-brand-gold text-xs uppercase tracking-widest font-sans mb-4">Description</h2>
+              <h2 class="text-brand-red text-xs uppercase tracking-widest font-display font-semibold mb-4">Description</h2>
               <p class="text-gray-300 leading-relaxed whitespace-pre-line">{{ car.description }}</p>
             </div>
 
             <!-- Share button -->
             <div class="flex items-center gap-3">
               <button @click="shareVehicle"
-                class="flex items-center gap-2 border border-white/20 text-gray-300 hover:border-brand-gold hover:text-brand-gold px-4 py-2 rounded-lg text-sm transition">
+                class="flex items-center gap-2 border border-white/20 text-gray-300 hover:border-brand-red/60 hover:text-brand-red px-4 py-2 rounded-lg text-sm transition">
                 🔗 Partager ce véhicule
               </button>
-              <span v-if="shareCopied" class="text-brand-gold text-sm">Lien copié !</span>
+              <span v-if="shareCopied" class="text-brand-red text-sm">Lien copié !</span>
             </div>
           </div>
         </div>
@@ -150,7 +150,7 @@
           class="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white py-3 rounded-lg font-medium text-sm">
           💬 WhatsApp
         </a>
-        <a href="tel:0770676795"
+        <a href="tel:0796706165"
           class="flex-1 flex items-center justify-center gap-2 border border-white/20 text-white py-3 rounded-lg font-medium text-sm">
           📞 Appeler
         </a>
@@ -216,9 +216,9 @@ const specs = computed(() => [
 
 const whatsappLink = computed(() => {
   const msg = encodeURIComponent(
-    `Bonjour Auto Prestige, je suis intéressé(e) par le ${car.value?.make} ${car.value?.model} ${car.value?.year} à ${Number(car.value?.price).toLocaleString('fr-DZ')} DZD.`
+    `Bonjour RAIS CARS, je suis intéressé(e) par le ${car.value?.make} ${car.value?.model} ${car.value?.year} à ${Number(car.value?.price).toLocaleString('fr-DZ')} DZD.`
   )
-  return `https://wa.me/213770312951?text=${msg}`
+  return `https://wa.me/213796706165?text=${msg}`
 })
 
 const shareVehicle = async () => {

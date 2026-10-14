@@ -12,7 +12,7 @@
         <div 
           v-for="(stat, index) in stats" 
           :key="index"
-          class="bg-brand-gray border border-brand-border rounded-xl p-6 text-center border-t-2 border-t-brand-gold"
+          class="bg-brand-gray border border-brand-border rounded-xl p-6 text-center border-t-2 border-t-brand-red"
         >
           <div class="font-serif text-white text-4xl md:text-5xl font-bold">
             {{ Math.floor(stat.current) }}{{ stat.suffix }}
@@ -27,7 +27,7 @@
     <!-- Featured Cars Section -->
     <section class="bg-brand-black py-16 px-4 md:px-8 lg:px-16">
       <div class="text-center mb-12">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">{{ t('featured.tagline') }}</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">{{ t('featured.tagline') }}</p>
         <h2 class="font-serif text-white text-3xl md:text-4xl mb-4">{{ t('featured.title') }}</h2>
         <p class="font-sans text-gray-500 text-base">{{ t('featured.subtitle') }}</p>
       </div>

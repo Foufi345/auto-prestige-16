@@ -5,10 +5,10 @@
     <!-- HERO HEADER -->
     <section class="relative bg-brand-black pt-32 pb-16 px-4 md:px-8 lg:px-16 overflow-hidden">
       <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-silver/5 blur-3xl pointer-events-none" />
-      <div class="absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-brand-gold/5 blur-3xl pointer-events-none" />
+      <div class="absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-brand-red/5 blur-3xl pointer-events-none" />
       <div class="relative z-10 max-w-2xl ltr:text-left rtl:text-right">
         <p class="font-sans text-gray-600 text-xs mb-4">{{ t('sell_page.breadcrumb') }}</p>
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">{{ t('sell_page.tagline') }}</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">{{ t('sell_page.tagline') }}</p>
         <h1 class="font-serif text-white text-4xl md:text-5xl leading-tight mb-4">
           {{ t('sell_page.title') }}
         </h1>
@@ -99,7 +99,7 @@
             <div class="w-6 h-6 rounded-full bg-brand-silver flex items-center justify-center flex-shrink-0">
               <span class="font-sans text-white text-xs font-bold">1</span>
             </div>
-            <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step1').toUpperCase() }}</p>
+            <p class="font-sans text-brand-red text-xs uppercase tracking-widest">{{ t('sell_page.step1').toUpperCase() }}</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -113,7 +113,7 @@
                 required
                 maxlength="30"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div>
@@ -128,7 +128,7 @@
                 maxlength="10"
                 @input="form.clientPhone = form.clientPhone.replace(/\D/g, '').slice(0, 10)"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div class="sm:col-span-2">
@@ -142,7 +142,7 @@
                 maxlength="10"
                 @input="form.clientWhatsapp = form.clientWhatsapp.replace(/\D/g, '').slice(0, 10)"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
           </div>
@@ -154,7 +154,7 @@
             <div class="w-6 h-6 rounded-full bg-brand-silver flex items-center justify-center flex-shrink-0">
               <span class="font-sans text-white text-xs font-bold">2</span>
             </div>
-            <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step2').toUpperCase() }}</p>
+            <p class="font-sans text-brand-red text-xs uppercase tracking-widest">{{ t('sell_page.step2').toUpperCase() }}</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
@@ -166,7 +166,7 @@
                 required
                 maxlength="10"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div>
@@ -178,7 +178,7 @@
                 required
                 maxlength="10"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div>
@@ -192,7 +192,7 @@
                 maxlength="4"
                 @input="form.year = form.year ? String(form.year).replace(/\D/g, '').slice(0, 4) : ''"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div>
@@ -205,14 +205,14 @@
                 maxlength="10"
                 @input="form.mileage = form.mileage ? String(form.mileage).replace(/\D/g, '').slice(0, 10) : ''"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div>
               <label class="font-sans text-gray-400 text-xs uppercase tracking-wider mb-1.5 block">{{ t('sell_page.label_fuel') }}</label>
               <select
                 v-model="form.fuelType"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
               >
                 <option value="">{{ t('sell_page.fuel_choose') }}</option>
                 <option :value="t('sell_page.fuel_essence')">{{ t('sell_page.fuel_essence') }}</option>
@@ -232,7 +232,7 @@
                 maxlength="10"
                 @input="form.askingPrice = form.askingPrice ? String(form.askingPrice).replace(/\D/g, '').slice(0, 10) : ''"
                 @paste.prevent
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
             <div class="sm:col-span-2 lg:col-span-3">
@@ -245,7 +245,7 @@
                 maxlength="100"
                 @paste.prevent
                 :placeholder="t('sell_page.placeholder_description')"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 resize-none"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600 resize-none"
               />
             </div>
           </div>
@@ -257,7 +257,7 @@
             <div class="w-6 h-6 rounded-full bg-brand-silver flex items-center justify-center flex-shrink-0">
               <span class="font-sans text-white text-xs font-bold">3</span>
             </div>
-            <p class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('sell_page.step3_title') }}</p>
+            <p class="font-sans text-brand-red text-xs uppercase tracking-widest">{{ t('sell_page.step3_title') }}</p>
           </div>
 
           <CarImageUploader v-model="uploadedImages" :max-files="10" />

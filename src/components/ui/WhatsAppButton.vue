@@ -21,7 +21,7 @@ const { t } = useI18n()
 
 const whatsappUrl = computed(() => {
   const message = t('whatsapp.message')
-  return `https://wa.me/213770312951?text=${encodeURIComponent(message)}`
+  return `https://wa.me/213796706165?text=${encodeURIComponent(message)}`
 })
 </script>
 
