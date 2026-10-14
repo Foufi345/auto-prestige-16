@@ -8,7 +8,7 @@
           class="bg-brand-gray border border-white/10 rounded-xl p-3">
           <p class="text-gray-400 text-xs uppercase tracking-wider">{{ stat.label }}</p>
           <p class="text-white text-2xl font-serif mt-1">{{ stat.value }}</p>
-          <p class="text-brand-gold text-xs mt-1">{{ stat.trend }}</p>
+          <p class="text-brand-red text-xs mt-1">{{ stat.trend }}</p>
         </div>
       </div>
 

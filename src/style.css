@@ -13,8 +13,8 @@ html {
 }
 
 body {
-  background-color: #0A0A0A;
-  color: #FFFFFF;
+  background-color: #080808;
+  color: #F4F4F4;
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -26,11 +26,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #080808;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C8A862;
+  background: #34383D;
   border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E10613;
 }
 
 /* Page transition classes — used by Vue <Transition> */

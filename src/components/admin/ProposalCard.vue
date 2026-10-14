@@ -43,7 +43,7 @@
       </a>
       <!-- Call button -->
       <a :href="`tel:${proposal.client_phone}`"
-        class="bg-brand-gray border border-white/20 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 hover:border-brand-gold transition">
+        class="bg-brand-gray border border-white/20 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 hover:border-brand-red/60 transition">
         📞 Appeler
       </a>
     </div>

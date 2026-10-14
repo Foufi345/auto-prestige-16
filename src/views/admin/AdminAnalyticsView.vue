@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
       <div>
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">STATISTIQUES</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">STATISTIQUES</p>
         <h1 class="font-serif text-white text-2xl">Analytiques & ventes</h1>
       </div>
       <button
@@ -27,7 +27,7 @@
     <!-- KPIs -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
 
-      <div class="bg-brand-gray border border-brand-border rounded-xl p-5 border-l-4 border-l-brand-gold">
+      <div class="bg-brand-gray border border-brand-border rounded-xl p-5 border-l-4 border-l-brand-red">
         <p class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-2">Chiffre d'affaires</p>
         <p class="font-serif text-white text-2xl font-bold">{{ fmtRevenue(totalRevenue) }}</p>
         <p class="font-sans text-gray-600 text-xs mt-1">Cumulé total</p>
@@ -57,7 +57,7 @@
     <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-6">
       <div class="flex items-center justify-between mb-6">
         <div>
-          <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">VENTES</p>
+          <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">VENTES</p>
           <h2 class="font-serif text-white text-lg">Ventes mensuelles {{ currentYear }}</h2>
         </div>
       </div>
@@ -69,7 +69,7 @@
           <span class="font-sans text-gray-600 text-xs">{{ m.count || '' }}</span>
           <div
             class="w-full rounded-t-sm transition-all duration-500"
-            :class="m.isCurrent ? 'bg-brand-gold' : 'bg-brand-silver/50 hover:bg-brand-silver'"
+            :class="m.isCurrent ? 'bg-brand-red' : 'bg-brand-silver/50 hover:bg-brand-silver'"
             :style="{ height: barH(m.count) + '%', minHeight: '4px' }"
           />
           <span class="font-sans text-gray-600 text-xs">{{ m.name }}</span>
@@ -82,7 +82,7 @@
 
       <!-- Top makes -->
       <div class="bg-brand-gray border border-brand-border rounded-xl p-6">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">RÉPARTITION</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">RÉPARTITION</p>
         <h2 class="font-serif text-white text-lg mb-5">Top marques vendues</h2>
 
         <div v-if="topMakes.length === 0"
@@ -110,7 +110,7 @@
 
       <!-- Recent sales -->
       <div class="bg-brand-gray border border-brand-border rounded-xl p-6">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">HISTORIQUE</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">HISTORIQUE</p>
         <h2 class="font-serif text-white text-lg mb-5">Dernières ventes</h2>
 
         <div v-if="recentSales.length === 0"
@@ -132,7 +132,7 @@
             <p class="font-sans text-gray-600 text-xs mt-0.5">{{ fmtDate(sale.sale_date) }}</p>
             <p v-if="sale.notes" class="font-sans text-gray-600 text-xs italic">{{ sale.notes }}</p>
           </div>
-          <span class="font-sans text-brand-gold text-sm font-semibold flex-shrink-0 whitespace-nowrap">
+          <span class="font-sans text-brand-red text-sm font-semibold flex-shrink-0 whitespace-nowrap">
             {{ fmtRevenue(sale.sale_price) }}
           </span>
         </div>

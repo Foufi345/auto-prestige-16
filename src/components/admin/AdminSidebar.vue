@@ -7,8 +7,8 @@
   >
     <div class="flex justify-between items-center mb-10">
       <div>
-        <p class="text-brand-gold font-serif text-xl">Auto Prestige</p>
-        <p class="text-gray-500 text-xs mt-1">Administration</p>
+        <img src="/rais-cars-logo.png" alt="RAIS CARS Logo" class="h-8 w-auto object-contain mb-1">
+        <p class="text-brand-muted text-xs mt-1">Administration</p>
       </div>
       <button @click="$emit('close')" class="md:hidden text-gray-400 hover:text-white p-1">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -58,6 +58,6 @@ const logout = async () => {
   @apply text-gray-400 px-4 py-2.5 rounded-lg text-sm hover:bg-white/5 hover:text-white transition;
 }
 .router-link-active {
-  @apply bg-brand-silver/10 text-white border-l-2 border-brand-silver;
+  @apply bg-brand-red/10 text-white border-l-2 border-brand-red;
 }
 </style>

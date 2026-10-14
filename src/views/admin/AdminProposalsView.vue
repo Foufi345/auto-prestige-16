@@ -6,7 +6,7 @@
 
     <!-- Header -->
     <div class="mb-6">
-      <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">REÇUES</p>
+      <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">REÇUES</p>
       <h1 class="font-serif text-white text-2xl mb-4">Propositions de vente</h1>
 
       <!-- Count badges -->
@@ -101,7 +101,7 @@
         <div class="flex flex-wrap gap-x-5 gap-y-1 mb-3">
           <span v-if="p.mileage"      class="font-sans text-gray-400 text-sm">{{ fmtNum(p.mileage) }} km</span>
           <span v-if="p.fuel_type"    class="font-sans text-gray-400 text-sm">{{ p.fuel_type }}</span>
-          <span v-if="p.asking_price" class="font-sans text-brand-gold text-sm font-medium">
+          <span v-if="p.asking_price" class="font-sans text-brand-red text-sm font-medium">
             {{ fmtNum(p.asking_price) }} DZD
           </span>
           <span v-if="p.condition"    class="font-sans text-gray-500 text-sm">{{ p.condition }}</span>
@@ -144,7 +144,7 @@
             @blur="saveNote(p.id)"
             rows="2"
             placeholder="Ajouter une note interne..."
-            class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-700 resize-none"
+            class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-700 resize-none"
           />
         </div>
 
@@ -375,7 +375,7 @@ function waLink(p) {
     .replace(/\D/g, '')
     .replace(/^0/, '213')
   const msg = encodeURIComponent(
-    `Bonjour ${p.client_name}, concernant votre ${p.make} ${p.model} ${p.year} proposé à Auto Prestige...`
+    `Bonjour ${p.client_name}, concernant votre ${p.make} ${p.model} ${p.year} proposé à RAIS CARS...`
   )
   return `https://wa.me/${num}?text=${msg}`
 }
