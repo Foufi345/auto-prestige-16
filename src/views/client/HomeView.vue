@@ -72,13 +72,15 @@
     <!-- Footer Section -->
     <FooterSection />
 
-    <!-- WhatsApp Floating Button -->
-    <WhatsAppButton />
+    <!-- WhatsApp Floating Button (appears on scroll) -->
+    <Transition name="wa-fade">
+      <WhatsAppButton v-if="showWhatsApp" />
+    </Transition>
   </main>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import gsap from 'gsap'
@@ -101,6 +103,15 @@ const stats = reactive([
 ])
 
 let observer = null
+
+// Show WhatsApp button only after scrolling past the hero section
+const scrollY = ref(0)
+const heroHeight = ref(typeof window !== 'undefined' ? window.innerHeight : 600)
+const showWhatsApp = computed(() => scrollY.value > (heroHeight.value ? heroHeight.value * 0.65 : 450))
+
+const onScroll = () => {
+  scrollY.value = window.scrollY
+}
 
 // Supabase Cars
 const featuredCars = ref([])
@@ -160,9 +171,31 @@ onMounted(async () => {
   if (statsSection.value) {
     observer.observe(statsSection.value)
   }
+
+  if (typeof window !== 'undefined') {
+    heroHeight.value = window.innerHeight
+    scrollY.value = window.scrollY
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
 })
 
 onUnmounted(() => {
   if (observer) observer.disconnect()
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', onScroll)
+  }
 })
 </script>
+
+<style scoped>
+.wa-fade-enter-active,
+.wa-fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wa-fade-enter-from,
+.wa-fade-leave-to {
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+}
+</style>
