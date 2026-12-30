@@ -1,3 +1,4 @@
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,21 +8,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-black': '#0A0A0A',
-        'brand-gray':  '#1A1A1A',
-        'brand-input': '#111111',
-        'brand-silver':   '#E2E8F0',
-        'brand-gold':  '#D4AF37',
-        'brand-border':'#2A2A2A',
-        'brand-muted': '#444444',
-        'wa-green':    '#25D366',
+        'brand-red': '#E10613',
+        'brand-red-hover': '#B80510',
+
+        'brand-black': '#080808',
+        'brand-gray': '#1B1B1D',
+        'brand-input': '#141416',
+
+        'brand-silver': '#C8CDD2',
+        'brand-white': '#F4F4F4',
+        'brand-steel': '#737A82',
+
+        'brand-border': '#34383D',
+        'brand-muted': '#92979D',
+
+        'wa-green': '#25D366',
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'serif'],
-        sans:  ['Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
       },
       backgroundImage: {
-        'hero-gradient': 'linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.85) 50%, rgba(10,10,10,0.3) 100%)',
+        'hero-gradient':
+          'linear-gradient(to right, rgba(8,8,8,0.98) 0%, rgba(8,8,8,0.78) 48%, rgba(8,8,8,0.12) 100%)',
+        'brand-gradient':
+          'linear-gradient(135deg, #E10613 0%, #B80510 100%)',
+        'chrome-gradient':
+          'linear-gradient(135deg, #737A82 0%, #F4F4F4 45%, #92979D 100%)',
+      },
+      boxShadow: {
+        'brand-red': '0 0 24px rgba(225, 6, 19, 0.18)',
       },
     },
   },

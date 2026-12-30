@@ -18,7 +18,7 @@
           <!-- Header -->
           <div class="px-6 pt-5 pb-4 border-b border-brand-border flex items-start justify-between gap-4">
             <div>
-              <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">
+              <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">
                 ENREGISTRER UNE VENTE
               </p>
               <h2 class="font-serif text-white text-xl">
@@ -51,7 +51,7 @@
               </label>
               <select
                 v-model="selectedCarId"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 :class="{ 'border-amber-600': errors.car }"
               >
                 <option value="">Choisir un véhicule disponible...</option>
@@ -88,7 +88,7 @@
                 type="number"
                 min="0"
                 placeholder="Ex: 367000000"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
                 :class="{ 'border-amber-600': errors.salePrice }"
               />
               <p v-if="errors.salePrice" class="font-sans text-gray-400 text-xs mt-1">{{ errors.salePrice }}</p>
@@ -114,7 +114,7 @@
               <input
                 v-model="form.saleDate"
                 type="date"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors"
                 :class="{ 'border-amber-600': errors.saleDate }"
               />
               <p v-if="errors.saleDate" class="font-sans text-gray-400 text-xs mt-1">{{ errors.saleDate }}</p>
@@ -129,7 +129,7 @@
                 v-model="form.buyerName"
                 type="text"
                 placeholder="Ex: Mohamed Benali"
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
               />
             </div>
 
@@ -142,7 +142,7 @@
                 v-model="form.notes"
                 rows="2"
                 placeholder="Ex: Payé en espèces, livraison à Oran..."
-                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 resize-none"
+                class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600 resize-none"
               />
             </div>
 

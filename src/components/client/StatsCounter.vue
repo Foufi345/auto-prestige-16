@@ -1,9 +1,9 @@
 <template>
-  <section ref="statsSection" class="py-20 bg-brand-black border-t border-brand-gold/20">
+  <section ref="statsSection" class="py-20 bg-brand-black border-t border-brand-red/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
         <div v-for="(stat, index) in stats" :key="index">
-          <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-2 flex justify-center items-center">
+          <div class="text-4xl md:text-5xl font-serif text-brand-red mb-2 flex justify-center items-center">
             <span :ref="el => counters[index] = el">0</span>{{ stat.suffix }}
           </div>
           <div class="text-gray-400 text-sm uppercase tracking-widest">{{ stat.label }}</div>

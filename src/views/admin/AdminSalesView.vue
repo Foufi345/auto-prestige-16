@@ -7,7 +7,7 @@
     <!-- Page header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       <div>
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">GESTION</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">GESTION</p>
         <h1 class="font-serif text-white text-2xl">Véhicules vendus</h1>
       </div>
       <button
@@ -39,7 +39,7 @@
           v-model="search"
           type="text"
           placeholder="Rechercher (client, marque, modèle)..."
-          class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm pl-9 pr-4 py-2.5 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+          class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm pl-9 pr-4 py-2.5 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
         />
       </div>
     </div>
@@ -68,7 +68,7 @@
       <p class="font-sans text-gray-500 text-sm mb-2">Aucune vente trouvée.</p>
       <button
         @click="search = ''"
-        class="font-sans text-brand-gold text-xs hover:text-yellow-300 underline"
+        class="font-sans text-brand-red text-xs hover:text-yellow-300 underline"
       >
         Réinitialiser la recherche
       </button>
@@ -152,51 +152,51 @@
 
           <form @submit.prevent="submitForm" class="p-6 overflow-y-auto flex-1">
             
-            <h4 class="text-brand-gold font-serif text-sm uppercase tracking-widest mb-4">Informations du Client</h4>
+            <h4 class="text-brand-red font-serif text-sm uppercase tracking-widest mb-4">Informations du Client</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Nom complet *</label>
-                <input v-model="form.client_name" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.client_name" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Téléphone</label>
-                <input v-model="form.client_phone" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.client_phone" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-gray-400 text-xs mb-1.5">Email</label>
-                <input v-model="form.client_email" type="email" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.client_email" type="email" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
             </div>
 
-            <h4 class="text-brand-gold font-serif text-sm uppercase tracking-widest mb-4">Informations du Véhicule</h4>
+            <h4 class="text-brand-red font-serif text-sm uppercase tracking-widest mb-4">Informations du Véhicule</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">N° de Châssis (VIN)</label>
-                <input v-model="form.car_vin" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.car_vin" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Marque *</label>
-                <input v-model="form.car_make" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.car_make" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Modèle *</label>
-                <input v-model="form.car_model" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.car_model" type="text" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Année *</label>
-                <input v-model="form.car_year" type="number" min="1900" max="2100" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.car_year" type="number" min="1900" max="2100" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Kilométrage (km)</label>
-                <input v-model="form.car_mileage" type="number" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.car_mileage" type="number" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Couleur</label>
-                <input v-model="form.car_color" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.car_color" type="text" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Carburant</label>
-                <select v-model="form.car_fuel_type" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors">
+                <select v-model="form.car_fuel_type" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors">
                   <option value="">Choisir...</option>
                   <option>Essence</option>
                   <option>Diesel</option>
@@ -207,7 +207,7 @@
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Boîte de vitesses</label>
-                <select v-model="form.car_transmission" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors">
+                <select v-model="form.car_transmission" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors">
                   <option value="">Choisir...</option>
                   <option>Automatique</option>
                   <option>Manuelle</option>
@@ -215,7 +215,7 @@
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Carrosserie</label>
-                <select v-model="form.car_body_type" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors">
+                <select v-model="form.car_body_type" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors">
                   <option value="">Choisir...</option>
                   <option>Citadine</option><option>Compacte</option>
                   <option>Berline</option><option>SUV / Crossover</option><option>Break</option><option>Coupé</option>
@@ -226,26 +226,26 @@
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">État</label>
-                <select v-model="form.car_condition" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors">
+                <select v-model="form.car_condition" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors">
                   <option value="used">Occasion</option>
                   <option value="new">Neuf</option>
                 </select>
               </div>
             </div>
 
-            <h4 class="text-brand-gold font-serif text-sm uppercase tracking-widest mb-4">Détails de la Vente</h4>
+            <h4 class="text-brand-red font-serif text-sm uppercase tracking-widest mb-4">Détails de la Vente</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Prix de vente (DZD) *</label>
-                <input v-model="form.sale_price" type="number" min="0" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors" />
+                <input v-model="form.sale_price" type="number" min="0" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors" />
               </div>
               <div>
                 <label class="block text-gray-400 text-xs mb-1.5">Date de vente *</label>
-                <input v-model="form.sale_date" type="date" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors [color-scheme:dark]" />
+                <input v-model="form.sale_date" type="date" required class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors [color-scheme:dark]" />
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-gray-400 text-xs mb-1.5">Notes additionnelles</label>
-                <textarea v-model="form.notes" rows="3" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-gold focus:outline-none transition-colors"></textarea>
+                <textarea v-model="form.notes" rows="3" class="w-full bg-brand-input border border-brand-border text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-red focus:outline-none transition-colors"></textarea>
               </div>
             </div>
 

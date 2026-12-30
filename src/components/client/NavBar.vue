@@ -2,14 +2,14 @@
   <nav
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
     :class="scrolled
-      ? 'bg-brand-black/95 backdrop-blur-md border-b border-brand-silver'
+      ? 'bg-brand-black/95 backdrop-blur-md border-b border-brand-border/80 shadow-lg shadow-black/50'
       : 'bg-transparent'"
   >
     <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex items-center justify-between h-16 md:h-20">
 
       <!-- LOGO -->
-      <RouterLink to="/" class="flex-shrink-0">
-        <img src="/auto-prestige-logo.svg" alt="Auto Prestige Logo" class="h-8 md:h-10 w-auto object-contain drop-shadow-lg">
+      <RouterLink to="/" class="flex-shrink-0 flex items-center py-2" aria-label="RAIS CARS Accueil">
+        <img src="/rais-cars-logo.png" alt="RAIS CARS Logo" class="h-10 md:h-12 lg:h-14 w-auto object-contain drop-shadow-[0_2px_12px_rgba(225,6,19,0.2)] hover:scale-105 transition-transform duration-300">
       </RouterLink>
 
       <!-- DESKTOP NAV -->
@@ -18,8 +18,8 @@
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="font-sans text-sm text-gray-400 hover:text-brand-gold transition-colors duration-200"
-          :class="{ 'text-white': $route.path === link.to }"
+          class="font-sans text-sm tracking-wide transition-colors duration-200 py-1 relative"
+          :class="$route.path === link.to ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-brand-red' : 'text-brand-silver hover:text-white'"
         >
           {{ link.label }}
         </RouterLink>
@@ -28,7 +28,7 @@
         <div class="relative" ref="dropdownRef">
           <button
             @click="dropdownOpen = !dropdownOpen"
-            class="flex items-center gap-1.5 font-sans text-sm text-gray-400 hover:text-brand-gold transition-colors duration-200 focus:outline-none"
+            class="flex items-center gap-1.5 font-sans text-sm text-brand-silver hover:text-white transition-colors duration-200 focus:outline-none"
             aria-label="Toggle language menu"
           >
             <!-- Globe Icon -->
@@ -58,11 +58,11 @@
                 v-for="lang in availableLanguages"
                 :key="lang.code"
                 @click="changeLanguage(lang.code)"
-                class="w-full px-4 py-2.5 text-xs text-gray-400 hover:text-brand-gold hover:bg-brand-black/40 transition-colors font-sans flex items-center justify-between ltr:text-left rtl:text-right"
-                :class="{ 'text-brand-gold font-bold bg-brand-black/20': locale === lang.code }"
+                class="w-full px-4 py-2.5 text-xs text-brand-silver hover:text-white hover:bg-brand-black/60 transition-colors font-sans flex items-center justify-between ltr:text-left rtl:text-right"
+                :class="{ 'text-brand-red font-bold bg-brand-black/30': locale === lang.code }"
               >
                 <span>{{ lang.name }}</span>
-                <span v-if="locale === lang.code" class="text-brand-gold font-bold">✓</span>
+                <span v-if="locale === lang.code" class="text-brand-red font-bold">✓</span>
               </button>
             </div>
           </Transition>
@@ -70,7 +70,7 @@
 
         <RouterLink
           to="/vendre"
-          class="font-sans text-sm bg-brand-silver text-brand-black px-5 py-2.5 hover:bg-gray-400 transition-colors duration-200"
+          class="font-sans text-sm font-semibold bg-brand-red text-white px-5 py-2.5 rounded-lg hover:bg-brand-red-hover shadow-md hover:shadow-brand-red transition-all duration-200"
         >
           {{ t('nav.sell') }}
         </RouterLink>
@@ -99,12 +99,13 @@
 
     <!-- MOBILE DROPDOWN MENU -->
     <Transition name="slide">
-      <div v-if="mobileOpen" class="md:hidden bg-brand-black border-t border-brand-border">
+      <div v-if="mobileOpen" class="md:hidden bg-brand-black/98 backdrop-blur-md border-t border-brand-border">
         <RouterLink
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="block font-sans text-base text-white py-3 px-6 border-b border-brand-border hover:text-brand-gold hover:bg-brand-gray transition-colors ltr:text-left rtl:text-right"
+          class="block font-sans text-base py-3 px-6 border-b border-brand-border transition-colors ltr:text-left rtl:text-right"
+          :class="$route.path === link.to ? 'text-brand-red font-semibold bg-brand-gray/40 border-l-4 border-l-brand-red' : 'text-white hover:text-brand-red hover:bg-brand-gray/30'"
           @click="mobileOpen = false"
         >
           {{ link.label }}
@@ -112,7 +113,7 @@
 
         <!-- Mobile Language Selector Row -->
         <div class="flex items-center justify-between py-4 px-6 border-b border-brand-border">
-          <span class="font-sans text-sm text-gray-400 flex items-center gap-2">
+          <span class="font-sans text-sm text-brand-silver flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253m0 0A17.919 17.919 0 0012 12.75c3.162 0 6.133.815 8.716 2.247m0 0c.185-.72.284-1.475.284-2.253a8.959 8.959 0 00-.284-2.253"></path>
             </svg>
@@ -125,8 +126,8 @@
               @click="changeLanguage(lang.code)"
               class="font-sans text-xs px-2.5 py-1.5 border rounded transition-all duration-200"
               :class="locale === lang.code
-                ? 'bg-brand-gold text-black border-brand-gold font-bold shadow-md'
-                : 'text-gray-400 border-brand-border hover:text-brand-gold hover:border-brand-gold/50 bg-brand-gray'"
+                ? 'bg-brand-red text-white border-brand-red font-bold shadow-md'
+                : 'text-brand-silver border-brand-border hover:text-white hover:border-brand-steel bg-brand-gray'"
             >
               {{ lang.shortName }}
             </button>
@@ -136,7 +137,7 @@
         <div class="p-4">
           <RouterLink
             to="/vendre"
-            class="block font-sans text-base bg-brand-silver text-brand-black text-center py-3 px-6 hover:bg-gray-400 transition-colors"
+            class="block font-sans text-base font-semibold bg-brand-red text-white text-center py-3 px-6 rounded-lg hover:bg-brand-red-hover shadow-md transition-colors"
             @click="mobileOpen = false"
           >
             {{ t('nav.sell') }}

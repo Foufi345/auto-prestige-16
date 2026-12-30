@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-end mb-12">
         <div>
-          <h2 class="text-brand-gold text-sm font-bold tracking-widest uppercase mb-2">Sélection</h2>
+          <h2 class="text-brand-red text-sm font-bold tracking-widest uppercase mb-2">Sélection</h2>
           <h3 class="text-4xl font-serif text-white uppercase">Véhicules en vedette</h3>
         </div>
         <router-link to="/inventory" class="text-gray-400 hover:text-white transition-colors text-sm uppercase tracking-wider flex items-center gap-2">
@@ -23,8 +23,8 @@
             <h4 class="text-white font-serif text-xl mb-1">{{ car.name }}</h4>
             <p class="text-gray-500 text-sm mb-4">{{ car.specs }}</p>
             <div class="flex justify-between items-center border-t border-white/10 pt-4">
-              <span class="text-brand-gold font-bold">{{ car.price }}</span>
-              <span class="text-white text-sm hover:text-brand-gold transition-colors">Détails &rarr;</span>
+              <span class="text-brand-red font-bold">{{ car.price }}</span>
+              <span class="text-white text-sm hover:text-brand-red transition-colors">Détails &rarr;</span>
             </div>
           </div>
         </div>

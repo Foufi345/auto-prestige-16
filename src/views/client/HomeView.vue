@@ -12,7 +12,7 @@
         <div 
           v-for="(stat, index) in stats" 
           :key="index"
-          class="bg-brand-gray border border-brand-border rounded-xl p-6 text-center border-t-2 border-t-brand-gold"
+          class="bg-brand-gray border border-brand-border rounded-xl p-6 text-center border-t-2 border-t-brand-red"
         >
           <div class="font-serif text-white text-4xl md:text-5xl font-bold">
             {{ Math.floor(stat.current) }}{{ stat.suffix }}
@@ -27,7 +27,7 @@
     <!-- Featured Cars Section -->
     <section class="bg-brand-black py-16 px-4 md:px-8 lg:px-16">
       <div class="text-center mb-12">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">{{ t('featured.tagline') }}</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">{{ t('featured.tagline') }}</p>
         <h2 class="font-serif text-white text-3xl md:text-4xl mb-4">{{ t('featured.title') }}</h2>
         <p class="font-sans text-gray-500 text-base">{{ t('featured.subtitle') }}</p>
       </div>
@@ -72,13 +72,15 @@
     <!-- Footer Section -->
     <FooterSection />
 
-    <!-- WhatsApp Floating Button -->
-    <WhatsAppButton />
+    <!-- WhatsApp Floating Button (appears on scroll) -->
+    <Transition name="wa-fade">
+      <WhatsAppButton v-if="showWhatsApp" />
+    </Transition>
   </main>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import gsap from 'gsap'
@@ -101,6 +103,15 @@ const stats = reactive([
 ])
 
 let observer = null
+
+// Show WhatsApp button only after scrolling past the hero section
+const scrollY = ref(0)
+const heroHeight = ref(typeof window !== 'undefined' ? window.innerHeight : 600)
+const showWhatsApp = computed(() => scrollY.value > (heroHeight.value ? heroHeight.value * 0.65 : 450))
+
+const onScroll = () => {
+  scrollY.value = window.scrollY
+}
 
 // Supabase Cars
 const featuredCars = ref([])
@@ -160,9 +171,31 @@ onMounted(async () => {
   if (statsSection.value) {
     observer.observe(statsSection.value)
   }
+
+  if (typeof window !== 'undefined') {
+    heroHeight.value = window.innerHeight
+    scrollY.value = window.scrollY
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
 })
 
 onUnmounted(() => {
   if (observer) observer.disconnect()
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', onScroll)
+  }
 })
 </script>
+
+<style scoped>
+.wa-fade-enter-active,
+.wa-fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wa-fade-enter-from,
+.wa-fade-leave-to {
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+}
+</style>

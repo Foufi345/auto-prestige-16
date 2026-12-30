@@ -5,12 +5,12 @@
     <!-- HERO -->
     <section class="relative bg-brand-black pt-32 pb-20 px-4 md:px-8 lg:px-16 overflow-hidden">
       <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand-silver/5 blur-3xl pointer-events-none" />
-      <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-brand-gold/5 blur-3xl pointer-events-none" />
+      <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-brand-red/5 blur-3xl pointer-events-none" />
       <div class="relative z-10 max-w-3xl ltr:text-left rtl:text-right">
         <p class="font-sans text-gray-600 text-xs mb-4">
           {{ t('about.breadcrumb_home') }} › {{ t('about.breadcrumb_about') }}
         </p>
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">
           {{ t('about.tagline') }}
         </p>
         <h1 class="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
@@ -26,14 +26,14 @@
     <!-- VALUES -->
     <section class="bg-brand-black py-20 px-4 md:px-8 lg:px-16">
       <div class="text-center mb-14">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">{{ t('about.values_tagline') }}</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">{{ t('about.values_tagline') }}</p>
         <h2 class="font-serif text-white text-3xl md:text-4xl">{{ t('about.values_title') }}</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
         <div
           v-for="v in values"
           :key="v.title"
-          class="bg-brand-gray border border-brand-border rounded-xl p-6 group hover:border-brand-gold transition-colors duration-300 ltr:text-left rtl:text-right"
+          class="bg-brand-gray border border-brand-border rounded-xl p-6 group hover:border-brand-red/60 transition-colors duration-300 ltr:text-left rtl:text-right"
         >
           <div class="w-12 h-12 rounded-full bg-brand-silver/15 border border-brand-silver/30 flex items-center justify-center mb-5 group-hover:bg-brand-silver/25 transition-colors">
             <span v-html="v.icon" />
@@ -47,7 +47,7 @@
     <!-- SERVICES -->
     <section class="bg-[#060606] py-20 px-4 md:px-8 lg:px-16">
       <div class="text-center mb-14">
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">{{ t('about.services_tagline') }}</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">{{ t('about.services_tagline') }}</p>
         <h2 class="font-serif text-white text-3xl md:text-4xl">{{ t('about.services_title') }}</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -73,7 +73,7 @@
 
         <!-- Left: info -->
         <div class="ltr:text-left rtl:text-right">
-          <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-3">{{ t('about.showroom_tagline') }}</p>
+          <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-3">{{ t('about.showroom_tagline') }}</p>
           <h2 class="font-serif text-white text-3xl md:text-4xl mb-6">{{ t('about.showroom_title') }}</h2>
           <p class="font-sans text-gray-400 text-base leading-relaxed mb-8">{{ t('about.showroom_desc') }}</p>
           <div class="space-y-4 mb-6">
@@ -151,29 +151,29 @@ const { t } = useI18n()
 
 const whatsappUrl = computed(() => {
   const message = t('whatsapp.message')
-  return `https://wa.me/213770312951?text=${encodeURIComponent(message)}`
+  return `https://wa.me/213796706165?text=${encodeURIComponent(message)}`
 })
 
 const values = computed(() => [
   {
     title: t('about.value1_title'),
     description: t('about.value1_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
   },
   {
     title: t('about.value2_title'),
     description: t('about.value2_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   },
   {
     title: t('about.value3_title'),
     description: t('about.value3_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   },
   {
     title: t('about.value4_title'),
     description: t('about.value4_desc'),
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
   },
 ])
 
@@ -218,13 +218,13 @@ const infos = computed(() => [
   },
   {
     label: t('about.info_insta_label'),
-    value: '@vipcar213',
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+    value: '@raiscars',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E10613" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
   },
 ])
 
 const stats = computed(() => [
-  { value: '31+',  label: t('about.stat1_label'),  color: 'text-brand-gold' },
+  { value: '31+',  label: t('about.stat1_label'),  color: 'text-brand-red' },
   { value: '598',  label: t('about.stat2_label'),  color: 'text-white'      },
   { value: '5+',   label: t('about.stat3_label'),  color: 'text-brand-silver'  },
   { value: '100%', label: t('about.stat4_label'),  color: 'text-white'      },

@@ -7,7 +7,7 @@
     <!-- Page header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       <div>
-        <p class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">GESTION</p>
+        <p class="font-sans text-brand-red text-xs uppercase tracking-widest mb-1">GESTION</p>
         <h1 class="font-serif text-white text-2xl">Nos véhicules</h1>
       </div>
       <RouterLink
@@ -39,7 +39,7 @@
           v-model="search"
           type="text"
           placeholder="Rechercher (marque, modèle, année)..."
-          class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm pl-9 pr-4 py-2.5 rounded-lg focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600"
+          class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm pl-9 pr-4 py-2.5 rounded-lg focus:outline-none focus:border-brand-red transition-colors placeholder-gray-600"
         />
       </div>
       <!-- Status pills -->
@@ -79,7 +79,7 @@
       <p class="font-sans text-gray-500 text-sm mb-2">Aucun véhicule trouvé.</p>
       <button
         @click="search = ''; statusFilter = ''"
-        class="font-sans text-brand-gold text-xs hover:text-yellow-300 underline"
+        class="font-sans text-brand-red text-xs hover:text-yellow-300 underline"
       >
         Réinitialiser les filtres
       </button>
@@ -112,9 +112,9 @@
         <!-- Info -->
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-0.5 flex-wrap">
-            <span class="font-sans text-brand-gold text-xs uppercase tracking-wider">{{ car.make }}</span>
+            <span class="font-sans text-brand-red text-xs uppercase tracking-wider">{{ car.make }}</span>
             <span v-if="car.featured"
-              class="font-sans text-xs bg-brand-gold/20 text-brand-gold border border-brand-gold/40 px-1.5 py-0.5 rounded">
+              class="font-sans text-xs bg-brand-red/20 text-brand-red border border-brand-red/40 px-1.5 py-0.5 rounded">
               En vedette
             </span>
           </div>
@@ -191,7 +191,7 @@
             @click="toggleFeatured(car)"
             class="p-2 rounded-lg transition-colors"
             :class="car.featured
-              ? 'text-brand-gold hover:bg-brand-gold/20'
+              ? 'text-brand-red hover:bg-brand-red/20'
               : 'text-gray-600 hover:text-gray-400 hover:bg-brand-input'"
             title="Vedette"
           >
@@ -206,7 +206,7 @@
           <!-- Edit -->
           <RouterLink
             :to="`/admino139/voitures/${car.id}/modifier`"
-            class="p-2 text-gray-400 hover:text-brand-gold hover:bg-brand-input rounded-lg transition-colors"
+            class="p-2 text-gray-400 hover:text-brand-red hover:bg-brand-input rounded-lg transition-colors"
             title="Modifier"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"

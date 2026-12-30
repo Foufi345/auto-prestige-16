@@ -23,8 +23,8 @@
       :class="$i18n.locale === 'ar' ? 'left-0' : 'right-0'"
       style="
         background: linear-gradient(to top,
-          rgba(200, 168, 98, 0.08) 0%,
-          rgba(201, 168, 76, 0.04) 40%,
+          rgba(225, 6, 19, 0.06) 0%,
+          rgba(225, 6, 19, 0.02) 40%,
           transparent 100%
         );
         filter: blur(8px);
@@ -73,7 +73,7 @@
       <img
         ref="carRef"
         src="/audi-rs6-hero.svg"
-        alt="Audi RS6 — Auto Prestige"
+        alt="RAIS CARS — Showroom automobile premium Alger"
         class="car-image select-none"
         draggable="false"
       />
@@ -86,7 +86,7 @@
         <!-- Tag line -->
         <p
           ref="tagRef"
-          class="font-sans text-brand-gold text-xs md:text-sm uppercase tracking-widest mb-4 opacity-0"
+          class="font-sans text-brand-red text-xs md:text-sm uppercase tracking-widest mb-4 opacity-0"
         >
           {{ $t('hero.tagline') }}
         </p>
@@ -98,7 +98,7 @@
           style="font-size: clamp(2.4rem, 6vw, 5rem);"
         >
           {{ $t('hero.heading1') }}<br/>
-          <span class="text-brand-silver">{{ $t('hero.heading2') }}</span><br/>
+          <span class="text-brand-red">{{ $t('hero.heading2') }}</span><br/>
           {{ $t('hero.heading3') }}
         </h1>
 
@@ -137,7 +137,7 @@
       class="absolute bottom-2 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-30 opacity-0"
     >
       <span class="font-sans text-gray-600 text-[10px] md:text-xs tracking-widest">{{ $t('hero.scroll') }}</span>
-      <div class="w-px h-8 md:h-14 bg-gradient-to-b from-brand-gold to-transparent animate-pulse" />
+      <div class="w-px h-8 md:h-14 bg-gradient-to-b from-brand-red to-transparent animate-pulse" />
     </div>
 
   </section>
@@ -194,7 +194,7 @@ function initParticles() {
       if (p.y > H) p.y = 0
       particleCtx.beginPath()
       particleCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-      particleCtx.fillStyle = `rgba(201, 168, 76, ${p.alpha})`
+      particleCtx.fillStyle = `rgba(225, 6, 19, ${p.alpha})`
       particleCtx.fill()
     })
     animFrameId = requestAnimationFrame(drawParticles)
@@ -482,33 +482,33 @@ onMounted(() => {
   transition-duration: 0.1s;
 }
 
-/* ── PRIMARY button (silver fill) ───────────────── */
+/* ── PRIMARY button (brand-red fill) ───────────────── */
 .hero-btn--primary {
-  background-color: #E2E8F0; /* brand-silver */
-  color: #0A0A0A;            /* brand-black  */
+  background-color: #E10613; /* brand-red */
+  color: #F4F4F4;            /* brand-white */
   border: none;
 }
 .hero-btn--primary:hover {
-  background-color: #CBD5E1; /* slightly deeper silver on hover */
-  color: #0A0A0A;
+  background-color: #B80510; /* brand-red-hover */
+  color: #F4F4F4;
   box-shadow:
-    0 8px 24px rgba(203, 213, 225, 0.35),
-    0 2px  8px rgba(203, 213, 225, 0.20);
+    0 8px 24px rgba(225, 6, 19, 0.35),
+    0 2px  8px rgba(225, 6, 19, 0.20);
 }
 
-/* ── OUTLINE button (gold border) ───────────────── */
+/* ── OUTLINE button (silver border) ───────────────── */
 .hero-btn--outline {
   background-color: transparent;
-  color: #C8A862;            /* brand-gold */
-  border: 1.5px solid #C8A862;
+  color: #C8CDD2;            /* brand-silver */
+  border: 1.5px solid #C8CDD2;
 }
 .hero-btn--outline:hover {
-  background-color: #C8A862;
-  color: #0A0A0A;
-  border-color: #C8A862;
+  background-color: #C8CDD2;
+  color: #080808;
+  border-color: #C8CDD2;
   box-shadow:
-    0 8px 24px rgba(200, 168, 98, 0.45),
-    0 0  0 1px rgba(200, 168, 98, 0.30);
+    0 8px 24px rgba(200, 205, 210, 0.25),
+    0 0  0 1px rgba(200, 205, 210, 0.15);
 }
 
 /* Car wrapper — position set dynamically in JS */
@@ -525,7 +525,7 @@ onMounted(() => {
   object-fit: contain;
   /* Initial drop shadow — subtle depth */
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.7))
-          drop-shadow(0 0 40px rgba(200, 168, 98, 0.12))
+          drop-shadow(0 0 40px rgba(225, 6, 19, 0.10))
           brightness(1.02);
   will-change: filter, transform;
 }
@@ -537,8 +537,8 @@ onMounted(() => {
   border-radius: 50%;
   background: radial-gradient(
     ellipse at 55% 70%,
-    rgba(192,  22,  42, 0.14) 0%,
-    rgba(201, 168,  76, 0.08) 35%,
+    rgba(225,  6,  19, 0.16) 0%,
+    rgba(200, 205, 210, 0.06) 35%,
     transparent 70%
   );
   filter: blur(40px);
@@ -567,8 +567,8 @@ section {
   .car-glow {
     background: radial-gradient(
       ellipse at 50% 60%,
-      rgba(200, 168, 98, 0.18) 0%,
-      rgba(201, 168, 76, 0.10) 40%,
+      rgba(225, 6, 19, 0.18) 0%,
+      rgba(200, 205, 210, 0.08) 40%,
       transparent 70%
     );
   }

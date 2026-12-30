@@ -1,7 +1,7 @@
 <template>
   <RouterLink
     :to="'/voitures/' + car.id"
-    class="block bg-brand-gray border border-brand-border rounded-xl overflow-hidden hover:border-brand-silver transition-colors duration-300 hover:-translate-y-1 transition-transform group ltr:text-left rtl:text-right"
+    class="block bg-brand-gray border border-brand-border rounded-xl overflow-hidden hover:border-brand-red/60 transition-colors duration-300 hover:-translate-y-1 transition-transform group ltr:text-left rtl:text-right"
   >
     <!-- Image Area -->
     <div class="h-70 sm:h-72 bg-brand-input relative overflow-hidden">
@@ -22,7 +22,7 @@
       <!-- Badges -->
       <span
         v-if="car.featured"
-        class="absolute top-3 ltr:left-3 rtl:right-3 bg-brand-gold text-black font-sans font-semibold text-xs px-2 py-1 z-10 rounded-sm"
+        class="absolute top-3 ltr:left-3 rtl:right-3 bg-brand-red text-white font-sans font-semibold text-xs px-2 py-1 z-10 rounded-sm tracking-wider"
       >
         {{ t('card.featured') }}
       </span>
@@ -43,9 +43,9 @@
 
     <!-- Card Body -->
     <div class="p-4">
-      <div class="font-sans text-brand-gold text-xs uppercase tracking-widest mb-1">{{ car.make }}</div>
-      <div class="font-serif text-white text-lg font-semibold">{{ car.model }} {{ car.year }}</div>
-      <div class="font-sans text-brand-silver font-bold text-base mt-1 mb-3">
+      <div class="font-display font-semibold text-brand-red text-xs uppercase tracking-widest mb-1">{{ car.make }}</div>
+      <div class="font-display font-semibold text-white text-lg">{{ car.model }} {{ car.year }}</div>
+      <div class="font-sans text-brand-white font-bold text-base mt-1 mb-3">
         <span v-if="car.price">{{ formatPrice(car.price) }} DZD</span>
         <span v-else>{{ t('card.contact_showroom') }}</span>
       </div>
@@ -71,7 +71,7 @@
 
       <!-- Bottom Link -->
       <div class="flex items-center justify-between mt-3">
-        <span class="font-sans text-brand-gold text-xs group-hover:text-white transition-colors flex items-center gap-1">
+        <span class="font-sans text-brand-silver text-xs group-hover:text-white transition-colors flex items-center gap-1">
           <span>{{ t('card.view_details') }}</span>
           <span class="inline-block transition-transform duration-200 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">&rarr;</span>
         </span>

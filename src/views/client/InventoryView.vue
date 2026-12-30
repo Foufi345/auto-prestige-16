@@ -7,7 +7,7 @@
     <section class="bg-[#0A0A0A] pt-32 pb-8 px-4 md:px-8 lg:px-16">
       <div class="max-w-7xl mx-auto ltr:text-left rtl:text-right">
         <div class="font-sans text-xs text-gray-600 mb-2">
-          {{ t('inventory.breadcrumb_home') }} &rsaquo; <span class="text-brand-gold">{{ t('inventory.breadcrumb_cars') }}</span>
+          {{ t('inventory.breadcrumb_home') }} &rsaquo; <span class="text-brand-red">{{ t('inventory.breadcrumb_cars') }}</span>
         </div>
         <h1 class="font-serif text-white text-3xl md:text-4xl mt-2 mb-1">{{ t('inventory.heading') }}</h1>
         <div class="inline-block font-sans text-brand-silver text-xs bg-brand-silver/10 border border-brand-silver/30 px-3 py-1 mt-2">
@@ -21,17 +21,17 @@
         <!-- Filter panel -->
         <div class="bg-brand-gray border border-brand-border rounded-xl p-6 mb-8 ltr:text-left rtl:text-right">
           <div class="flex items-center gap-2 mb-5">
-            <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
             </svg>
-            <span class="font-sans text-brand-gold text-xs uppercase tracking-widest">{{ t('inventory.filter_title') }}</span>
+            <span class="font-sans text-brand-red text-xs uppercase tracking-widest">{{ t('inventory.filter_title') }}</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <!-- MARQUE -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_make') }}</label>
-              <select v-model="filters.make" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors">
+              <select v-model="filters.make" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors">
                 <option value="">{{ t('inventory.option_all_makes') }}</option>
                 <option v-for="make in availableMakes" :key="make" :value="make">{{ make }}</option>
               </select>
@@ -40,7 +40,7 @@
             <!-- MODÈLE -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_model') }}</label>
-              <select v-model="filters.model" :disabled="!filters.make" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              <select v-model="filters.model" :disabled="!filters.make" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 <option value="">{{ t('inventory.option_all_models') }}</option>
                 <option v-for="model in availableModels" :key="model" :value="model">{{ model }}</option>
               </select>
@@ -49,7 +49,7 @@
             <!-- CARBURANT -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_fuel') }}</label>
-              <select v-model="filters.fuelType" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors">
+              <select v-model="filters.fuelType" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors">
                 <option value="">{{ t('inventory.option_all_fuels') }}</option>
                 <option value="Essence">{{ t('inventory.fuel_essence') }}</option>
                 <option value="Diesel">{{ t('inventory.fuel_diesel') }}</option>
@@ -61,19 +61,19 @@
             <!-- ANNÉE DE -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_year_from') }}</label>
-              <input v-model.number="filters.yearMin" type="number" placeholder="Ex: 2018" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors" />
+              <input v-model.number="filters.yearMin" type="number" placeholder="Ex: 2018" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors" />
             </div>
 
             <!-- ANNÉE À -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_year_to') }}</label>
-              <input v-model.number="filters.yearMax" type="number" placeholder="Ex: 2026" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors" />
+              <input v-model.number="filters.yearMax" type="number" placeholder="Ex: 2026" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors" />
             </div>
 
             <!-- CARROSSERIE -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_body') }}</label>
-              <select v-model="filters.bodyType" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors">
+              <select v-model="filters.bodyType" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors">
                 <option value="">{{ t('inventory.option_all_bodies') }}</option>
                 <option>Citadine</option><option>Compacte</option>
                 <option>Berline</option><option>SUV / Crossover</option><option>Break</option><option>Coupé</option>
@@ -86,7 +86,7 @@
             <!-- BOÎTE DE VITESSES -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_transmission') }}</label>
-              <select v-model="filters.transmission" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors">
+              <select v-model="filters.transmission" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors">
                 <option value="">{{ t('inventory.option_all_transmissions') }}</option>
                 <option value="Automatique">{{ t('inventory.transmission_auto') }}</option>
                 <option value="Manuelle">{{ t('inventory.transmission_manual') }}</option>
@@ -96,13 +96,13 @@
             <!-- BUDGET MIN -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_price_min') }}</label>
-              <input v-model.number="filters.priceMin" type="number" placeholder="Ex: 2000000" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors" />
+              <input v-model.number="filters.priceMin" type="number" placeholder="Ex: 2000000" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors" />
             </div>
 
             <!-- BUDGET MAX -->
             <div>
               <label class="font-sans text-gray-500 text-xs uppercase tracking-wider mb-1.5 block">{{ t('inventory.label_price_max') }}</label>
-              <input v-model.number="filters.priceMax" type="number" placeholder="Ex: 8000000" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-gold transition-colors" />
+              <input v-model.number="filters.priceMax" type="number" placeholder="Ex: 8000000" class="w-full bg-brand-input border border-brand-border text-white font-sans text-sm px-3 py-2.5 rounded focus:outline-none focus:border-brand-red transition-colors" />
             </div>
           </div>
 
@@ -114,7 +114,7 @@
 
         <!-- Sort Bar -->
         <div class="flex justify-end mb-6">
-          <select v-model="sortBy" class="bg-brand-gray border border-brand-border text-white font-sans text-sm px-3 py-2 rounded focus:outline-none focus:border-brand-gold transition-colors">
+          <select v-model="sortBy" class="bg-brand-gray border border-brand-border text-white font-sans text-sm px-3 py-2 rounded focus:outline-none focus:border-brand-red transition-colors">
             <option value="recent">{{ t('inventory.sort_recent') }}</option>
             <option value="price_asc">{{ t('inventory.sort_price_asc') }}</option>
             <option value="price_desc">{{ t('inventory.sort_price_desc') }}</option>
@@ -139,7 +139,7 @@
 
         <!-- Load More -->
         <div v-if="!loading && hasMore" class="mt-12 text-center">
-          <button @click="loadMore" class="border border-brand-gold text-brand-gold font-sans font-medium text-sm px-8 py-3 hover:bg-brand-gold hover:text-black transition-colors rounded">
+          <button @click="loadMore" class="border border-brand-red text-brand-red font-sans font-medium text-sm px-8 py-3 hover:bg-brand-red hover:text-white transition-colors rounded">
             {{ t('inventory.load_more') }}
           </button>
         </div>
